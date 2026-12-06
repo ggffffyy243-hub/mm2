@@ -3,27 +3,15 @@ import re
 import requests
 from bs4 import BeautifulSoup
 
-URLS = [
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com",
-    "https://supremevalues.com"
-]
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-}
+SITE = "https://supremevalues.com"
+PAGES = ["godlies", "chromas", "ancients", "vintages", "legendaries", "rares", "uncommons", "commons", "pets"]
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
 
 def parse_supreme():
     values = {}
-    for url in URLS:
+    for p in PAGES:
         try:
-            r = requests.get(url, headers=HEADERS, timeout=15)
+            r = requests.get("https://" + SITE + p, headers=HEADERS, timeout=15)
             soup = BeautifulSoup(r.text, "html.parser")
             for item in soup.find_all("div", class_="itembox"):
                 name_tag = item.find("div", class_="itemhead")
