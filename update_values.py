@@ -4,11 +4,15 @@ import requests
 from bs4 import BeautifulSoup
 
 URLS = [
-    "https://supremevaluelist.com",
-    "https://supremevaluelist.com",
-    "https://supremevaluelist.com",
-    "https://supremevaluelist.com",
-    "https://supremevaluelist.com"
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com",
+    "https://supremevalues.com"
 ]
 
 HEADERS = {
@@ -19,8 +23,8 @@ def parse_supreme():
     values = {}
     for url in URLS:
         try:
-            response = requests.get(url, headers=HEADERS, timeout=15)
-            soup = BeautifulSoup(response.text, "html.parser")
+            r = requests.get(url, headers=HEADERS, timeout=15)
+            soup = BeautifulSoup(r.text, "html.parser")
             for item in soup.find_all("div", class_="itembox"):
                 name_tag = item.find("div", class_="itemhead")
                 val_tag = item.find("b", class_="itemvalue")
