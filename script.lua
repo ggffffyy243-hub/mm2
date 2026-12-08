@@ -69,9 +69,7 @@ for k,v in pairs(T)do _G.V[k]=v end local C={
 ["Chroma Slasher"]={30},["Chroma Heat"]={28},["Chroma Seer"]={27},
 ["Chroma Tides"]={27},["Chroma Gingerblade"]={25},["Chroma Saw"]={23}
 }
-for k,v in pairs(C)do _G.V[k]=v end
-
-local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+for k,v in pairs(C)do _G.V[k]=v end local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 if G:FindFirstChild("MM2ValUI")then G.MM2ValUI:Destroy()end
 local ui=Instance.new("ScreenGui",G)ui.Name="MM2ValUI"ui.IgnoreGuiInset=true ui.ResetOnSpawn=false ui.DisplayOrder=999
 
