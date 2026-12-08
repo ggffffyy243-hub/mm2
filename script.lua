@@ -1,58 +1,4 @@
-_G.V={
-["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17250,6},["Traveler's Axe"]={7100,6},
-["Traveler's Gun"]={4600,5},["Evergun"]={3600,5},["Evergreen"]={3000,5},
-["Constellation"]={2600,5},["Celestial"]={2100,5},["Turkey"]={1950,5},
-["Alienbeam"]={1875,5},["Raygun"]={1850,5},["Vampire's Gun"]={1600,5},
-["Darkshot"]={1450,5},["Darksword"]={1425,5},["Vampire's Axe"]={1175,6},
-["Blossom"]={1160,5},["Sakura"]={1150,5},["Snowcannon"]={900,5},
-["Bauble"]={875,5},["Sunrise"]={800,5},["Sunset"]={650,5},
-["Emberbow"]={525,5},["Emberscythe"]={525,5},["Soul"]={480,5},
-["Spirit"]={470,5},["Rainbow Gun"]={405,4},["Flora"]={400,4},
-["Rainbow"]={400,4},["Xenoknife"]={400,4},["Xenoshot"]={400,4},
-["Bloom"]={395,4},["Heartwand"]={340,4},["Harvester"]={340,4},
-["Blizzard"]={250,3},["Snowstorm"]={250,3},["Icepiercer"]={250,4},
-["Flowerwood Gun"]={240,3},["Ocean"]={240,3},["Flowerwood"]={235,3},
-["Waves"]={235,3},["Corrupt"]={230,3},["Snow Dagger"]={180,3},
-["Treat"]={180,3},["Sweet"]={175,3},["Bat"]={165,3},
-["Candy"]={130,3},["Borealis"]={130,2},["Embercycle"]={125,2},
-["Australis"]={125,2},["Icecream"]={125,2},["Watergun"]={125,2},
-["Immortal"]={120,2},["Mortal"]={120,2},["Pearlshine"]={80,1},
-["Pearl"]={75,1},["Beachy"]={65,1},["Heartblade"]={65,1},
-["Ornament"]={65,1},["Sands"]={65,1},["Icebreaker"]={65,1},
-["Batwing"]={40,1},["Red Luger"]={35,1},["Elderwood Scythe"]={35,1},
-["Swirly Axe"]={35,1},["Darkbringer"]={32,1},["Elderwood Revolver"]={32,1},
-["Iceblaster"]={32,1},["Lightbringer"]={32,1},["Phantom"]={32,1}
-} local T={
-["Spectre"]={32,1},["Candleflame"]={30,1},["Elderwood Blade"]={30,1},
-["Makeshift"]={30,1},["Sugar"]={30,1},["Hallowscythe"]={30,1},
-["Green Luger"]={23,1},["Amerilaser"]={22,1},["Laser"]={22,1},
-["Hallowgun"]={20,1},["Luger"]={20,1},["Nightblade"]={20,1},
-["Shark"]={20,1},["Icebeam"]={18,1},["Plasmabeam"]={18,1},
-["Swirly Gun"]={18,1},["BattleAxe II"]={17,1},["Blaster"]={17,1},
-["Ginger Luger"]={17,1},["Pixel"]={17,1},["Logchopper"]={17,1},
-["Gemstone"]={15,1},["Iceflake"]={15,1},["Old Glory"]={15,1},
-["Plasmablade"]={15,1},["Slasher"]={15,1},["Vampire's Edge"]={15,1},
-["Deathshard"]={13,1},["Eternalcane"]={13,1},["Gingerblade"]={13,1},
-["Jinglegun"]={13,1},["Lugercane"]={13,1},["Minty"]={13,1},
-["Nebula"]={13,1},["Virtual"]={13,1},["Icewing"]={13,1},
-["BattleAxe"]={12,1},["Cookiecane"]={12,1},["Gingermint"]={12,1},
-["Swirly Blade"]={12,1},["Chill"]={10,1},["Clockwork"]={10,1},
-["Fang"]={10,1},["Frostsaber"]={10,1},["Heat"]={10,1},
-["Spider"]={10,1},["Tides"]={10,1},["Bioblade"]={8,1},
-["Eternal III"]={8,1},["Eternal IV"]={8,1},["Hallow's Blade"]={8,1},
-["Hallow's Edge"]={8,1},["Saw"]={8,1},["Blood"]={8,1},
-["Ghost"]={8,1},["America"]={7,1},["Boneblade"]={7,1},
-["Eternal"]={7,1},["Eternal II"]={7,1},["Frostbite"]={7,1},
-["Ghostblade"]={7,1},["Ice Dragon"]={7,1},["Ice Shard"]={7,1},
-["Prismatic"]={7,1},["Pumpking"]={7,1},["Handsaw"]={7,1},
-["Xmas"]={7,1},["Prince"]={6,1},["Shadow"]={6,1},
-["Eggblade"]={5,1},["Flames"]={5,1},["Snowflake"]={5,1},
-["Winter's Edge"]={5,1},["Phaser"]={5,1},["Peppermint"]={4,1},
-["Cowboy"]={4,1},["Golden"]={4,1},["Cookieblade"]={3,1},
-["Blue Seer"]={3,1},["Purple Seer"]={3,1},["Red Seer"]={3,1},
-["Seer"]={3,1},["Splitter"]={3,1},["Orange Seer"]={2,1},["Yellow Seer"]={2,1}
-}
-for k,v in pairs(T)do _G.V[k]=v end local C={
+local C={
 ["Chroma Traveler's Gun"]={135000},["Chroma Evergun"]={52000},["Chroma Evergreen"]={42000},
 ["Chroma Bauble"]={33000},["Chroma Constellation"]={29000},["Chroma Vampire's Gun"]={24000},
 ["Chroma Alienbeam"]={19500},["Chroma Raygun"]={12500},["Chroma Sunrise"]={8500},
@@ -69,7 +15,9 @@ for k,v in pairs(T)do _G.V[k]=v end local C={
 ["Chroma Slasher"]={30},["Chroma Heat"]={28},["Chroma Seer"]={27},
 ["Chroma Tides"]={27},["Chroma Gingerblade"]={25},["Chroma Saw"]={23}
 }
-for k,v in pairs(C)do _G.V[k]=v end local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+for k,v in pairs(C)do _G.V[k]=v end
+
+local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 if G:FindFirstChild("MM2ValUI")then G.MM2ValUI:Destroy()end
 local ui=Instance.new("ScreenGui",G)ui.Name="MM2ValUI"ui.IgnoreGuiInset=true ui.ResetOnSpawn=false ui.DisplayOrder=999
 
@@ -91,7 +39,9 @@ local ts=Instance.new("UIStroke",tot)ts.Color=Color3.fromRGB(45,25,0)ts.Thicknes
 
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
-local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end task.spawn(function()
+local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
+
+task.spawn(function()
 while task.wait(0.25)do
 local act,myS,thS,myP,thP,valid=false,0,0,false,false,{}
 for _,g in ipairs(G:GetChildren())do
@@ -148,4 +98,58 @@ local ds=(myP or thP)and""or(df>0 and' <font color="#55FF55">(+'..fmt(df)..')</f
 tot.Text='<font color="#44FF44">Я:</font> '..a..'  |  <font color="#FF4444">Он:</font> '..b..ds
 end
 end
-end)
+end) _G.V={
+["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17250,6},["Traveler's Axe"]={7100,6},
+["Traveler's Gun"]={4600,5},["Evergun"]={3600,5},["Evergreen"]={3000,5},
+["Constellation"]={2600,5},["Celestial"]={2100,5},["Turkey"]={1950,5},
+["Alienbeam"]={1875,5},["Raygun"]={1850,5},["Vampire's Gun"]={1600,5},
+["Darkshot"]={1450,5},["Darksword"]={1425,5},["Vampire's Axe"]={1175,6},
+["Blossom"]={1160,5},["Sakura"]={1150,5},["Snowcannon"]={900,5},
+["Bauble"]={875,5},["Sunrise"]={800,5},["Sunset"]={650,5},
+["Emberbow"]={525,5},["Emberscythe"]={525,5},["Soul"]={480,5},
+["Spirit"]={470,5},["Rainbow Gun"]={405,4},["Flora"]={400,4},
+["Rainbow"]={400,4},["Xenoknife"]={400,4},["Xenoshot"]={400,4},
+["Bloom"]={395,4},["Heartwand"]={340,4},["Harvester"]={340,4},
+["Blizzard"]={250,3},["Snowstorm"]={250,3},["Icepiercer"]={250,4},
+["Flowerwood Gun"]={240,3},["Ocean"]={240,3},["Flowerwood"]={235,3},
+["Waves"]={235,3},["Corrupt"]={230,3},["Snow Dagger"]={180,3},
+["Treat"]={180,3},["Sweet"]={175,3},["Bat"]={165,3},
+["Candy"]={130,3},["Borealis"]={130,2},["Embercycle"]={125,2},
+["Australis"]={125,2},["Icecream"]={125,2},["Watergun"]={125,2},
+["Immortal"]={120,2},["Mortal"]={120,2},["Pearlshine"]={80,1},
+["Pearl"]={75,1},["Beachy"]={65,1},["Heartblade"]={65,1},
+["Ornament"]={65,1},["Sands"]={65,1},["Icebreaker"]={65,1},
+["Batwing"]={40,1},["Red Luger"]={35,1},["Elderwood Scythe"]={35,1},
+["Swirly Axe"]={35,1},["Darkbringer"]={32,1},["Elderwood Revolver"]={32,1},
+["Iceblaster"]={32,1},["Lightbringer"]={32,1},["Phantom"]={32,1}
+} local T={
+["Spectre"]={32,1},["Candleflame"]={30,1},["Elderwood Blade"]={30,1},
+["Makeshift"]={30,1},["Sugar"]={30,1},["Hallowscythe"]={30,1},
+["Green Luger"]={23,1},["Amerilaser"]={22,1},["Laser"]={22,1},
+["Hallowgun"]={20,1},["Luger"]={20,1},["Nightblade"]={20,1},
+["Shark"]={20,1},["Icebeam"]={18,1},["Plasmabeam"]={18,1},
+["Swirly Gun"]={18,1},["BattleAxe II"]={17,1},["Blaster"]={17,1},
+["Ginger Luger"]={17,1},["Pixel"]={17,1},["Logchopper"]={17,1},
+["Gemstone"]={15,1},["Iceflake"]={15,1},["Old Glory"]={15,1},
+["Plasmablade"]={15,1},["Slasher"]={15,1},["Vampire's Edge"]={15,1},
+["Deathshard"]={13,1},["Eternalcane"]={13,1},["Gingerblade"]={13,1},
+["Jinglegun"]={13,1},["Lugercane"]={13,1},["Minty"]={13,1},
+["Nebula"]={13,1},["Virtual"]={13,1},["Icewing"]={13,1},
+["BattleAxe"]={12,1},["Cookiecane"]={12,1},["Gingermint"]={12,1},
+["Swirly Blade"]={12,1},["Chill"]={10,1},["Clockwork"]={10,1},
+["Fang"]={10,1},["Frostsaber"]={10,1},["Heat"]={10,1},
+["Spider"]={10,1},["Tides"]={10,1},["Bioblade"]={8,1},
+["Eternal III"]={8,1},["Eternal IV"]={8,1},["Hallow's Blade"]={8,1},
+["Hallow's Edge"]={8,1},["Saw"]={8,1},["Blood"]={8,1},
+["Ghost"]={8,1},["America"]={7,1},["Boneblade"]={7,1},
+["Eternal"]={7,1},["Eternal II"]={7,1},["Frostbite"]={7,1},
+["Ghostblade"]={7,1},["Ice Dragon"]={7,1},["Ice Shard"]={7,1},
+["Prismatic"]={7,1},["Pumpking"]={7,1},["Handsaw"]={7,1},
+["Xmas"]={7,1},["Prince"]={6,1},["Shadow"]={6,1},
+["Eggblade"]={5,1},["Flames"]={5,1},["Snowflake"]={5,1},
+["Winter's Edge"]={5,1},["Phaser"]={5,1},["Peppermint"]={4,1},
+["Cowboy"]={4,1},["Golden"]={4,1},["Cookieblade"]={3,1},
+["Blue Seer"]={3,1},["Purple Seer"]={3,1},["Red Seer"]={3,1},
+["Seer"]={3,1},["Splitter"]={3,1},["Orange Seer"]={2,1},["Yellow Seer"]={2,1}
+}
+for k,v in pairs(T)do _G.V[k]=v end
