@@ -69,88 +69,73 @@ for k,v in pairs(T)do _G.V[k]=v end local C={
 ["Chroma Slasher"]={30},["Chroma Heat"]={28},["Chroma Seer"]={27},
 ["Chroma Tides"]={27},["Chroma Gingerblade"]={25},["Chroma Saw"]={23}
 }
-for k,v in pairs(C)do _G.V[k]=v end local P=game:GetService("Players")
-local G=P.LocalPlayer:WaitForChild("PlayerGui")
+for k,v in pairs(C)do _G.V[k]=v end local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 if G:FindFirstChild("MM2ValUI")then G.MM2ValUI:Destroy()end
 local ui=Instance.new("ScreenGui",G)ui.Name="MM2ValUI"ui.IgnoreGuiInset=true ui.ResetOnSpawn=false ui.DisplayOrder=999
-local tl=Instance.new("TextLabel",ui)tl.Size=UDim2.new(1,0,1,0)tl.BackgroundColor3=Color3.new(0,0,0)tl.BackgroundTransparency=0.35 tl.TextColor3=Color3.fromRGB(0,255,65)tl.Font=Enum.Font.Code tl.TextScaled=true tl.Text='loadstring(game:HttpGet("https://githubusercontent.com"))()'
-local ck=Instance.new("TextButton",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)ck.BackgroundColor3=Color3.fromRGB(25,115,245)ck.Text="✓"ck.Font=Enum.Font.FredokaOne ck.TextSize=30 ck.TextColor3=Color3.new(1,1,1)ck.Active=true ck.Draggable=true
+
+local tl=Instance.new("TextLabel",ui)tl.Size=UDim2.new(1,0,1,0)tl.BackgroundColor3=Color3.new(0,0,0)
+tl.BackgroundTransparency=0.35 tl.TextColor3=Color3.fromRGB(0,255,65)tl.Font=Enum.Font.Code
+tl.TextScaled=true tl.Text='loadstring(game:HttpGet("https://githubusercontent.com"))()'
+
+local ck=Instance.new("TextButton",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)
+ck.BackgroundColor3=Color3.fromRGB(25,115,245)ck.Text="✓"ck.Font=Enum.Font.FredokaOne
+ck.TextSize=30 ck.TextColor3=Color3.new(1,1,1)ck.Active=true ck.Draggable=true
 Instance.new("UICorner",ck).CornerRadius=UDim.new(0,8)
 local cks=Instance.new("UIStroke",ck)cks.Color=Color3.fromRGB(10,45,110)cks.Thickness=2
 task.delay(3,function()if tl then tl:Destroy()end end)
-local tot=Instance.new("TextLabel",ui)tot.Size=UDim2.new(0,360,0,30)tot.Position=UDim2.new(0.5,-180,0,58)tot.BackgroundColor3=Color3.fromRGB(20,15,5)tot.BackgroundTransparency=0.25 tot.Visible=false tot.Font=Enum.Font.FredokaOne tot.TextSize=20 tot.TextColor3=Color3.fromRGB(255,210,50)tot.RichText=true tot.Active=true tot.Draggable=true
+
+local tot=Instance.new("TextLabel",ui)tot.Size=UDim2.new(0,360,0,30)tot.Position=UDim2.new(0.5,-180,0,58)
+tot.BackgroundColor3=Color3.fromRGB(20,15,5)tot.BackgroundTransparency=0.25 tot.Visible=false
+tot.Font=Enum.Font.FredokaOne tot.TextSize=20 tot.TextColor3=Color3.fromRGB(255,210,50)tot.RichText=true
+tot.Active=true tot.Draggable=true
 Instance.new("UICorner",tot).CornerRadius=UDim.new(0,8)
 local ts=Instance.new("UIStroke",tot)ts.Color=Color3.fromRGB(45,25,0)ts.Thickness=1.8
+
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
-local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end _G.GCache=_G.GCache or{}
-local function isGodlyCard(s)
+local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local function badCol(c)
+local isGrey=math.abs(c.R-c.G)<0.08 and math.abs(c.G-c.B)<0.08 and c.R>0.25 and c.R<0.85
+local isGreen=c.G>0.48 and c.G>c.R*1.15
+local isBlue=c.B>0.55 and c.R<0.45
+local isRed=c.R>0.65 and c.G<0.25 and c.B<0.25
+return isGrey or isGreen or isBlue or isRed
+end
+
+local function okCard(s,isTr)
+local p=s
+while p and p~=G do if p.Name:lower():find("pet")then return false end p=p.Parent end
+if isTr then return true end
 for _,ch in ipairs(s:GetDescendants())do
-if ch:IsA("TextLabel")and(ch.Text=="Common"or ch.Text=="Uncommon"or ch.Text=="Rare"or ch.Text=="Обычный"or ch.Text=="Необычный"or ch.Text=="Редкий")then return false end
-if ch:IsA("GuiObject")and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<22 and ch.AbsoluteSize.X>30 and ch.BackgroundTransparency<0.5 then
-local c=ch.BackgroundColor3
-if(c.G>0.55 and c.R<0.45)or(c.B>0.65 and c.R<0.45)or(c.R<0.55 and c.G<0.55 and c.B<0.55)then return false end
+if ch:IsA("TextLabel")and(ch.Text=="Common"or ch.Text=="Uncommon"or ch.Text=="Rare"or ch.Text=="Legendary"or ch.Text=="Обычный"or ch.Text=="Необычный"or ch.Text=="Редкий"or ch.Text=="Легендарный")then return false end
+if ch:IsA("GuiObject")and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<35 and ch.BackgroundTransparency<0.6 and badCol(ch.BackgroundColor3)then return false end
+if(ch:IsA("ImageLabel")or ch:IsA("ImageButton"))and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<35 and ch.ImageTransparency<0.6 and badCol(ch.ImageColor3)then return false end
+if ch:IsA("UIGradient")and ch.Parent and ch.Parent.Name~="ValTag"and ch.Parent.AbsoluteSize.Y<35 then
+for _,kp in ipairs(ch.Color.Keypoints)do if badCol(kp.Value)then return false end end
 end
 end
 return true
-end
-
-local function chkObj(r)
-if not r then return false end
-for _,v in ipairs(r:GetDescendants())do
-local n=v.Name
-if _G.V[n]or(v:IsA("StringValue")and _G.V[v.Value])then return true end
-for _,val in pairs(v:GetAttributes())do if _G.V[tostring(val)]then return true end end
-end
-return false
-end
-
-local function hasG(pl)
-if not pl then return false end
-if _G.GCache[pl.UserId]then return true end
-if chkObj(pl)or chkObj(pl.Character)or chkObj(pl:FindFirstChild("Backpack"))then _G.GCache[pl.UserId]=true return true end
-local rs=game:GetService("ReplicatedStorage")
-for _,f in ipairs(rs:GetChildren())do
-if f:IsA("Folder")or f:IsA("Configuration")then
-local p=f:FindFirstChild(pl.Name)or f:FindFirstChild(tostring(pl.UserId))
-if p and chkObj(p)then _G.GCache[pl.UserId]=true return true end
-end
-end
-return false
-end
-
-task.spawn(function()
-while task.wait(0.3)do
-local act,myS,thS,myP,thP,valid,gPl=false,0,0,false,false,{},{}
-for _,pl in ipairs(P:GetPlayers())do if hasG(pl)then gPl[pl.Name]=true gPl[pl.DisplayName]=true end end
+end task.spawn(function()
+while task.wait(0.25)do
+local act,myS,thS,myP,thP,valid=false,0,0,false,false,{}
 for _,g in ipairs(G:GetChildren())do
 if g:IsA("ScreenGui")and g.Enabled then
 local isTr=g.Name:find("Trade")~=nil
-if isTr then for _,f in ipairs(g:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end for _,o in ipairs(g:GetDescendants())do
-if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and o.Name~="GodlyBadge"and vis(o)then
+if isTr then
+for _,f in ipairs(g:GetDescendants())do
+if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end
+end
+end
+for _,o in ipairs(g:GetDescendants())do
+if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and vis(o)then
 local t=o.Text:gsub("^%s*(.-)%s*$","%1")
-if gPl[t]then
-local c=o.Parent
-while c and c~=g and c.AbsoluteSize.Y<70 do c=c.Parent end
-if c and c~=g and c.AbsoluteSize.X>120 and c.AbsoluteSize.Y>=70 and c.AbsoluteSize.Y<160 and not c:FindFirstChild("GodlyBadge")then
-local b=Instance.new("TextLabel",c)b.Name="GodlyBadge"b.AnchorPoint=Vector2.new(0.5,0.5)b.Size=UDim2.new(0,26,0,26)b.Position=UDim2.new(0.5,0,0.5,0)
-b.BackgroundColor3=Color3.fromRGB(255,85,170)b.Text="✓"b.Font=Enum.Font.FredokaOne b.TextSize=20 b.TextColor3=Color3.new(1,1,1)b.ZIndex=25
-Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
-local bs=Instance.new("UIStroke",b)bs.Color=Color3.new(0,0,0)bs.Thickness=2 bs.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-end
-end
 local d=_G.V[t]
 if t=="Laser"and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1}end
 local s=o.Parent
-local inPets=false
-local pChk=s
-while pChk and pChk~=g do if pChk.Name:lower():find("pet")then inPets=true break end pChk=pChk.Parent end
-if d and not inPets and not valid[s]and s.AbsoluteSize.X>20 and isGodlyCard(s)then
+if d and not valid[s]and s.AbsoluteSize.X>20 and okCard(s,isTr)then
 valid[s]=true
 local l=s:FindFirstChild("ValTag")or Instance.new("TextLabel",s)
 l.Name="ValTag"l.Size=UDim2.new(1,-6,0,20)l.Position=UDim2.new(0,3,1,-22)l.BackgroundTransparency=1
-l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextColor3=Color3.new(1,1,1)l.TextXAlignment=Enum.TextXAlignment.Left l.ZIndex=10
-if not l:FindFirstChild("UIGradient")then
+l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextColor3=Color3.new(1,1,1)l.TextXAlignment=Enum.TextXAlignment.Left l.ZIndex=10 if not l:FindFirstChild("UIGradient")then
 local gr=Instance.new("UIGradient",l)gr.Rotation=90
 gr.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(255,250,190)),ColorSequenceKeypoint.new(0.5,Color3.fromRGB(255,200,35)),ColorSequenceKeypoint.new(1,Color3.fromRGB(210,125,0))})
 local st=Instance.new("UIStroke",l)st.Color=Color3.fromRGB(45,25,0)st.Thickness=1.8
