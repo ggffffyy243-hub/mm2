@@ -93,28 +93,50 @@ local ts=Instance.new("UIStroke",tot)ts.Color=Color3.fromRGB(45,25,0)ts.Thicknes
 
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
-local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local function badCol(c)
-local isGrey=math.abs(c.R-c.G)<0.08 and math.abs(c.G-c.B)<0.08 and c.R>0.25 and c.R<0.85
-local isGreen=c.G>0.48 and c.G>c.R*1.15
-local isBlue=c.B>0.55 and c.R<0.45
-local isRed=c.R>0.65 and c.G<0.25 and c.B<0.25
+local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local RU={
+["Проникатель льда"]="Icepiercer",["Жнец"]="Harvester",["Сахар"]="Sugar",
+["Конфета"]="Candy",["Летучее крыло"]="Batwing",["Ледяное крыло"]="Icewing",
+["Ледоруб"]="Icebreaker",["Ледокол"]="Icebreaker",["Сердцеед"]="Heartblade",
+["Тёмный вестник"]="Darkbringer",["Светлый вестник"]="Lightbringer",
+["Люгер"]="Luger",["Красный люгер"]="Red Luger",["Зелёный люгер"]="Green Luger",
+["Коса старейшины"]="Elderwood Scythe",["Револьвер старейшины"]="Elderwood Revolver",
+["Клинок старейшины"]="Elderwood Blade",["Лазер"]="Laser",["Акула"]="Shark",
+["Ночной клинок"]="Nightblade",["Пламя"]="Flames",["Тепло"]="Heat",
+["Прилив"]="Tides",["Клык"]="Fang",["Пила"]="Saw",["Призрак"]="Ghost",
+["Кровь"]="Blood",["Коса Ника"]="Nik's Scythe",["Искажённый"]="Corrupt"
+}
+
+local function badCol(c)
+local isGrey=math.abs(c.R-c.G)<0.09 and math.abs(c.G-c.B)<0.09 and c.R>0.18 and c.R<0.88
+local isGreen=c.G>0.42 and c.G>c.R*1.12 and c.G>c.B*1.12
+local isBlue=c.B>0.5 and c.R<0.28 and c.G>c.R*1.1
+local isRed=c.R>0.68 and c.G<0.22 and c.B<0.22
 return isGrey or isGreen or isBlue or isRed
+end
+
+local function chkNode(ch)
+if ch:IsA("TextLabel")and(ch.Text=="Common"or ch.Text=="Uncommon"or ch.Text=="Rare"or ch.Text=="Legendary"or ch.Text=="Обычный"or ch.Text=="Необычный"or ch.Text=="Редкий"or ch.Text=="Легендарный")then return true end
+if ch:IsA("GuiObject")and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<42 and ch.BackgroundTransparency<0.65 and badCol(ch.BackgroundColor3)then return true end
+if(ch:IsA("ImageLabel")or ch:IsA("ImageButton"))and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<42 and ch.ImageTransparency<0.65 and badCol(ch.ImageColor3)then return true end
+if ch:IsA("UIGradient")and ch.Parent and ch.Parent.Name~="ValTag"and ch.Parent.AbsoluteSize.Y<42 then
+for _,kp in ipairs(ch.Color.Keypoints)do if badCol(kp.Value)then return true end end
+end
+return false
 end
 
 local function okCard(s,isTr)
 local p=s
-while p and p~=G do if p.Name:lower():find("pet")then return false end p=p.Parent end
+while p and p~=G do
+local nm=p.Name:lower()
+if nm:find("pet")or nm:find("round")or nm:find("victory")or nm:find("winner")then return false end
+p=p.Parent
+end
 if isTr then return true end
-for _,ch in ipairs(s:GetDescendants())do
-if ch:IsA("TextLabel")and(ch.Text=="Common"or ch.Text=="Uncommon"or ch.Text=="Rare"or ch.Text=="Legendary"or ch.Text=="Обычный"or ch.Text=="Необычный"or ch.Text=="Редкий"or ch.Text=="Легендарный")then return false end
-if ch:IsA("GuiObject")and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<35 and ch.BackgroundTransparency<0.6 and badCol(ch.BackgroundColor3)then return false end
-if(ch:IsA("ImageLabel")or ch:IsA("ImageButton"))and ch.AbsoluteSize.Y>2 and ch.AbsoluteSize.Y<35 and ch.ImageTransparency<0.6 and badCol(ch.ImageColor3)then return false end
-if ch:IsA("UIGradient")and ch.Parent and ch.Parent.Name~="ValTag"and ch.Parent.AbsoluteSize.Y<35 then
-for _,kp in ipairs(ch.Color.Keypoints)do if badCol(kp.Value)then return false end end
-end
-end
+if chkNode(s)then return false end
+for _,ch in ipairs(s:GetDescendants())do if chkNode(ch)then return false end end
 return true
-end task.spawn(function()
+end
+task.spawn(function()
 while task.wait(0.25)do
 local act,myS,thS,myP,thP,valid=false,0,0,false,false,{}
 for _,g in ipairs(G:GetChildren())do
