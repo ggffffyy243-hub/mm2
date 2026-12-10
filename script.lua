@@ -1,19 +1,19 @@
 _G.V={
-["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17250,6},["Traveler's Axe"]={7100,6},
-["Traveler's Gun"]={4600,5},["Evergun"]={3600,5},["Evergreen"]={3000,5},
-["Constellation"]={2600,5},["Celestial"]={2100,5},["Turkey"]={1950,5},
-["Alienbeam"]={1875,5},["Raygun"]={1850,5},["Vampire's Gun"]={1600,5},
-["Darkshot"]={1450,5},["Darksword"]={1425,5},["Vampire's Axe"]={1175,6},
+["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17250,6},["Traveler's Axe"]={7100,5},
+["Traveler's Gun"]={4600,5},["Evergun"]={3500,5},["Evergreen"]={2900,5},
+["Constellation"]={2550,5},["Celestial"]={2050,5},["Turkey"]={1950,5},
+["Alienbeam"]={1875,5},["Raygun"]={1850,5},["Vampire's Gun"]={1625,5},
+["Darkshot"]={1450,5},["Darksword"]={1425,5},["Vampire's Axe"]={1200,6},
 ["Blossom"]={1160,5},["Sakura"]={1150,5},["Snowcannon"]={900,5},
 ["Bauble"]={875,5},["Sunrise"]={800,5},["Sunset"]={650,5},
 ["Emberbow"]={525,5},["Emberscythe"]={525,5},["Soul"]={480,5},
-["Spirit"]={470,5},["Rainbow Gun"]={405,4},["Flora"]={400,4},
+["Spirit"]={470,5},["Rainbow Gun"]={400,4},["Flora"]={400,4},
 ["Rainbow"]={400,4},["Xenoknife"]={400,4},["Xenoshot"]={400,4},
 ["Bloom"]={395,4},["Heartwand"]={340,4},["Harvester"]={340,4},
 ["Blizzard"]={250,3},["Snowstorm"]={250,3},["Icepiercer"]={250,4},
 ["Flowerwood Gun"]={240,3},["Ocean"]={240,3},["Flowerwood"]={235,3},
-["Waves"]={235,3},["Corrupt"]={230,3},["Snow Dagger"]={180,3},
-["Treat"]={180,3},["Sweet"]={175,3},["Bat"]={165,3},
+["Waves"]={235,3},["Corrupt"]={230,3},["Snow Dagger"]={185,3},
+["Treat"]={185,3},["Sweet"]={180,3},["Bat"]={165,3},
 ["Candy"]={130,3},["Borealis"]={130,2},["Embercycle"]={125,2},
 ["Australis"]={125,2},["Icecream"]={125,2},["Watergun"]={125,2},
 ["Immortal"]={120,2},["Mortal"]={120,2},["Pearlshine"]={80,1},
@@ -54,14 +54,14 @@ _G.V={
 }
 for k,v in pairs(T)do _G.V[k]=v end local C={
 ["Chroma Traveler's Gun"]={135000},["Chroma Evergun"]={52000},["Chroma Evergreen"]={42000},
-["Chroma Bauble"]={33000},["Chroma Constellation"]={29000},["Chroma Vampire's Gun"]={24000},
+["Chroma Bauble"]={32000},["Chroma Constellation"]={28500},["Chroma Vampire's Gun"]={24000},
 ["Chroma Alienbeam"]={19500},["Chroma Raygun"]={12500},["Chroma Sunrise"]={8500},
-["Chroma Snowcannon"]={7750},["Chroma Emberscythe"]={6500},["Chroma Blizzard"]={5500},
+["Chroma Snowcannon"]={7750},["Chroma Emberscythe"]={6250},["Chroma Blizzard"]={5500},
 ["Chroma Sunset"]={5500},["Chroma Emberbow"]={4750},["Chroma Snowstorm"]={4250},
 ["Chroma Heartwand"]={3500},["Chroma Snow Dagger"]={2350},["Chroma Watergun"]={2300},
 ["Chroma Ornament"]={1875},["Chroma Dye"]={1775},["Chroma Sweet"]={1725},
-["Chroma Embercycle"]={1600},["Chroma Icecream"]={1400},["Chroma Immortal"]={1125},
-["Chroma Mortal"]={1125},["Chroma Sands"]={850},["Chroma Beachy"]={800},
+["Chroma Embercycle"]={1600},["Chroma Icecream"]={1400},["Chroma Immortal"]={1100},
+["Chroma Mortal"]={1100},["Chroma Sands"]={850},["Chroma Beachy"]={800},
 ["Chroma Darkbringer"]={65},["Chroma Lightbringer"]={60},["Chroma Luger"]={50},
 ["Chroma Candleflame"]={40},["Chroma Laser"]={40},["Chroma Elderwood Blade"]={37},
 ["Chroma Swirly Gun"]={35},["Chroma Deathshard"]={33},["Chroma Cookiecane"]={32},
@@ -89,9 +89,7 @@ tot.BackgroundColor3=Color3.fromRGB(20,15,5)tot.BackgroundTransparency=0.25 tot.
 tot.Font=Enum.Font.FredokaOne tot.TextSize=20 tot.TextColor3=Color3.fromRGB(255,210,50)tot.RichText=true
 tot.Active=true tot.Draggable=true
 Instance.new("UICorner",tot).CornerRadius=UDim.new(0,8)
-local ts=Instance.new("UIStroke",tot)ts.Color=Color3.fromRGB(45,25,0)ts.Thickness=1.8
-
-local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
+local ts=Instance.new("UIStroke",tot)ts.Color=Color3.fromRGB(45,25,0)ts.Thickness=1.8 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
 local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Visible then local n=c.Text:match("^[xX×]?(%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local RU={
 ["Проникатель льда"]="Icepiercer",["Жнец"]="Harvester",["Сахар"]="Sugar",
@@ -135,8 +133,7 @@ if isTr then return true end
 if chkNode(s)then return false end
 for _,ch in ipairs(s:GetDescendants())do if chkNode(ch)then return false end end
 return true
-end
-task.spawn(function()
+end task.spawn(function()
 while task.wait(0.25)do
 local act,myS,thS,myP,thP,valid=false,0,0,false,false,{}
 for _,g in ipairs(G:GetChildren())do
@@ -150,7 +147,7 @@ end
 for _,o in ipairs(g:GetDescendants())do
 if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and vis(o)then
 local t=o.Text:gsub("^%s*(.-)%s*$","%1")
-local d=_G.V[t]
+local d=_G.V[t]or(RU[t]and _G.V[RU[t]])
 if t=="Laser"and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1}end
 local s=o.Parent
 if d and not valid[s]and s.AbsoluteSize.X>20 and okCard(s,isTr)then
