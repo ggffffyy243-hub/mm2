@@ -57,13 +57,14 @@ local RU={
 ["Проникатель льда"]="Icepiercer",["Жнец"]="Harvester",["Сахар"]="Sugar",["Конфета"]="Candy",["Конфеты"]="Candy",
 ["Летучее крыло"]="Batwing",["Летучий крыло"]="Batwing",["Летучии крыло"]="Batwing",["Ледяное крыло"]="Icewing",
 ["Ледяные крылья"]="Icewing",["Ледоруб"]="Icebreaker",["Ледокол"]="Icebreaker",["Сердцеед"]="Heartblade",
-["Тёмный вестник"]="Darkbringer",["Светлый вестник"]="Lightbringer",["Люгер"]="Luger",["Красный люгер"]="Red Luger",
-["Зелёный люгер"]="Green Luger",["Коса старейшины"]="Elderwood Scythe",["Коса из Старого Дерева"]="Elderwood Scythe",
-["Револьвер старейшины"]="Elderwood Revolver",["Клинок старейшины"]="Elderwood Blade",["Лазер"]="Laser",
-["Акула"]="Shark",["Ночной клинок"]="Nightblade",["Пламя"]="Flames",["Тепло"]="Heat",["Прилив"]="Tides",
-["Клык"]="Fang",["Пила"]="Saw",["Призрак"]="Ghost",["Кровь"]="Blood",["Коса Ника"]="Nik's Scythe",
-["Искажённый"]="Corrupt",["Песок"]="Sands",["Затененный"]="Shadow",["Затенённый"]="Shadow",["Смертный"]="Mortal"
-} _G.RunId=(_G.RunId or 0)+1 local myRun=_G.RunId
+["Тёмный вестник"]="Darkbringer",["Тёмный Приносящий"]="Darkbringer",["Светлый вестник"]="Lightbringer",["Светлый Приносящий"]="Lightbringer",
+["Люгер"]="Luger",["Красный люгер"]="Red Luger",["Зелёный люгер"]="Green Luger",["Коса старейшины"]="Elderwood Scythe",
+["Коса из Старого Дерева"]="Elderwood Scythe",["Револьвер старейшины"]="Elderwood Revolver",["Клинок старейшины"]="Elderwood Blade",
+["Лазер"]="Laser",["Акула"]="Shark",["Ночной клинок"]="Nightblade",["Пламя"]="Flames",["Тепло"]="Heat",
+["Прилив"]="Tides",["Клык"]="Fang",["Пила"]="Saw",["Призрак"]="Ghost",["Кровь"]="Blood",
+["Коса Ника"]="Nik's Scythe",["Искажённый"]="Corrupt",["Песок"]="Sands",["Затененный"]="Shadow",["Затенённый"]="Shadow",["Смертный"]="Mortal"
+}
+_G.RunId=(_G.RunId or 0)+1 local myRun=_G.RunId
 local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local TS=game:GetService("TweenService")
 for _,v in ipairs(G:GetDescendants())do if v.Name=="ValTag"or v.Name=="TrTag"or v.Name=="ValStroke"then v:Destroy()end end
@@ -121,32 +122,55 @@ local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105)
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
 local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
-local function findSlot(o)local p=o.Parent while p and p~=G do if p:IsA("GuiObject")and p.AbsoluteSize.X>=60 and p.AbsoluteSize.Y>=65 and p.AbsoluteSize.X<=260 and p.AbsoluteSize.Y<=260 then return p end p=p.Parent end return o.Parent end task.spawn(function()
-while _G.RunId==myRun and task.wait(0.25)do
+local function findSlot(o)local p=o.Parent while p and p~=G do if p:IsA("GuiObject")and p.AbsoluteSize.X>=60 and p.AbsoluteSize.Y>=65 and p.AbsoluteSize.X<=260 and p.AbsoluteSize.Y<=260 then return p end p=p.Parent end return o.Parent end local BAN={["Цветок"]=true,["Закат"]=true}
+
+local function badCol(c)
+local r,g,b=c.R*255,c.G*255,c.B*255
+if b>120 and r>180 then return false end
+if math.abs(r-g)<22 and math.abs(g-b)<22 and r>95 and r<215 then return true end
+if g>r+35 and g>b+20 then return true end
+if b>r+35 and g>r+10 then return true end
+if r>g+55 and r>b+55 and g<115 and b<95 then return true end
+return false
+end
+
+local function isLow(o)
+local t=o.Text:gsub("^%s*(.-)%s*$","%1")
+if BAN[t]then return true end
+if badCol(o.TextColor3)then return true end
+local p=o.Parent
+if p and p:IsA("GuiObject")and p.BackgroundTransparency<0.5 and badCol(p.BackgroundColor3)then return true end
+return false
+end
+task.spawn(function()
+while _G.RunId==myRun and task.wait(0.6)do
 pcall(function()
 local act,myS,thS,myP,thP,vTags,vTr=false,0,0,false,false,{},{}
 for _,g in ipairs(G:GetChildren())do
-if g:IsA("ScreenGui")and g.Enabled then
-if g.Name:find("Trade")then for _,f in ipairs(g:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end
+if g:IsA("ScreenGui")and g.Enabled and g.Name~="MM2ValUI"and g.Name~="Chat"and g.Name~="BubbleChat"then
+local isTr=g.Name:find("Trade")~=nil
+if isTr then for _,f in ipairs(g:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end
 for _,o in ipairs(g:GetDescendants())do
-if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and o.Name~="TrTag"and vis(o)then
+if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and o.Name~="TrTag"then
 local t=o.Text:gsub("^%s*(.-)%s*$","%1")
 local d=_G.V[t]or(RU[t]and _G.V[RU[t]])
+if d and vis(o)and not isLow(o)then
 if t=="Laser"and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1,"STABLE"}end
-if d then
 local offer=nil
-local pr=o.Parent while pr and pr~=g do if pr.Name=="YourOffer"or pr.Name=="TheirOffer"then offer=pr.Name break end pr=pr.Parent end
+if isTr then local pr=o.Parent while pr and pr~=g do if pr.Name=="YourOffer"or pr.Name=="TheirOffer"then offer=pr.Name break end pr=pr.Parent end end
 local inOffer=(offer~=nil)
-local card=findSlot(o)
-if inOffer and card and card.Parent and card.Parent:IsA("GuiObject")and card.Parent.AbsoluteSize.Y>card.AbsoluteSize.Y and card.Parent.AbsoluteSize.Y<=260 then card=card.Parent end
-if card and not vTags[card]then
+local card=o.Parent
+while card and card~=g do
+if card:IsA("GuiObject")and card.AbsoluteSize.X>=52 and card.AbsoluteSize.Y>=52 and card.AbsoluteSize.X<=450 and card.AbsoluteSize.Y<=450 then break end
+card=card.Parent
+end
+if inOffer and card and card.Parent and card.Parent:IsA("GuiObject")and card.Parent.AbsoluteSize.Y>card.AbsoluteSize.Y and card.Parent.AbsoluteSize.Y<=450 then card=card.Parent end
+if card and card~=g and not vTags[card]then
 vTags[card]=true
 local q=qty(card)
-local yp=inOffer and 34 or 4
-local vh=inOffer and 22 or 34
 local l=card:FindFirstChild("ValTag")or Instance.new("TextLabel",card)
 l.Name="ValTag"l.ZIndex=10 l.BackgroundTransparency=1 l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextXAlignment=Enum.TextXAlignment.Left l.TextColor3=Color3.new(1,1,1)
-l.Size=UDim2.new(0.85,0,0,vh)l.Position=UDim2.new(0,6,0,yp)
+l.Size=UDim2.new(0.85,0,0,inOffer and 22 or 34)l.Position=UDim2.new(0,6,0,inOffer and 34 or 4)
 if not l:FindFirstChild("UIStroke")then local st=Instance.new("UIStroke",l)st.Color=Color3.fromRGB(15,15,25)st.Thickness=2.2 end
 local v=d[1]
 l.Text=type(v)=="number"and fmt(v*q)or tostring(v)
