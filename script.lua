@@ -1,22 +1,22 @@
 _G.V={
-["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17250,6,"RISING"},["Traveler's Axe"]={7100,5,"STABLE"},
-["Traveler's Gun"]={4600,5,"STABLE"},["Evergun"]={3500,5,"RECEDING"},["Evergreen"]={2900,5,"RECEDING"},
-["Constellation"]={2550,5,"STABLE"},["Celestial"]={2050,5,"RECEDING"},["Turkey"]={1950,5,"STABLE"},
+["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17000,5,"STABLE"},["Traveler's Axe"]={7000,5,"STABLE"},
+["Traveler's Gun"]={4500,5,"STABLE"},["Evergun"]={3400,5,"RECEDING"},["Evergreen"]={2800,5,"RECEDING"},
+["Constellation"]={2500,5,"STABLE"},["Celestial"]={1950,5,"RECEDING"},["Turkey"]={1950,5,"STABLE"},
 ["Alienbeam"]={1875,5,"STABLE"},["Raygun"]={1850,5,"STABLE"},["Vampire's Gun"]={1625,5,"STABLE"},
-["Darkshot"]={1450,5,"STABLE"},["Darksword"]={1425,5,"STABLE"},["Vampire's Axe"]={1200,6,"RISING"},
+["Darkshot"]={1450,5,"STABLE"},["Darksword"]={1425,5,"STABLE"},["Vampire's Axe"]={1200,5,"STABLE"},
 ["Blossom"]={1160,5,"STABLE"},["Sakura"]={1150,5,"STABLE"},["Snowcannon"]={900,5,"STABLE"},
 ["Bauble"]={875,5,"STABLE"},["Sunrise"]={800,5,"STABLE"},["Sunset"]={650,5,"STABLE"},
-["Emberbow"]={525,5,"STABLE"},["Emberscythe"]={525,5,"STABLE"},["Soul"]={480,5,"STABLE"},
-["Spirit"]={470,5,"STABLE"},["Rainbow Gun"]={400,4,"STABLE"},["Flora"]={400,4,"STABLE"},
+["Emberbow"]={525,5,"FLUCTUATING"},["Emberscythe"]={525,5,"FLUCTUATING"},["Soul"]={480,5,"STABLE"},
+["Spirit"]={470,5,"STABLE"},["Rainbow Gun"]={405,4,"STABLE"},["Flora"]={400,4,"STABLE"},
 ["Rainbow"]={400,4,"STABLE"},["Xenoknife"]={400,4,"STABLE"},["Xenoshot"]={400,4,"STABLE"},
 ["Bloom"]={395,4,"STABLE"},["Heartwand"]={340,4,"STABLE"},["Harvester"]={340,4,"STABLE"},
 ["Blizzard"]={250,3,"STABLE"},["Snowstorm"]={250,3,"STABLE"},["Icepiercer"]={250,4,"STABLE"},
-["Flowerwood Gun"]={240,3,"STABLE"},["Ocean"]={240,3,"STABLE"},["Flowerwood"]={235,3,"STABLE"},
-["Waves"]={235,3,"STABLE"},["Corrupt"]={230,3,"STABLE"},["Snow Dagger"]={185,3,"STABLE"},
-["Treat"]={185,3,"STABLE"},["Sweet"]={180,3,"STABLE"},["Bat"]={165,3,"STABLE"},
-["Candy"]={130,3,"STABLE"},["Borealis"]={130,2,"STABLE"},["Embercycle"]={125,2,"STABLE"},
+["Flowerwood Gun"]={240,3,"STABLE"},["Ocean"]={235,3,"STABLE"},["Flowerwood"]={235,3,"STABLE"},
+["Waves"]={235,3,"STABLE"},["Corrupt"]={230,3,"STABLE"},["Snow Dagger"]={190,3,"STABLE"},
+["Treat"]={190,3,"STABLE"},["Sweet"]={185,3,"STABLE"},["Bat"]={165,3,"STABLE"},
+["Candy"]={130,3,"STABLE"},["Borealis"]={130,2,"STABLE"},["Embercycle"]={125,2,"FLUCTUATING"},
 ["Australis"]={125,2,"STABLE"},["Icecream"]={125,2,"STABLE"},["Watergun"]={125,2,"STABLE"},
-["Immortal"]={120,2,"STABLE"},["Mortal"]={120,2,"STABLE"},["Pearlshine"]={80,1,"STABLE"},
+["Immortal"]={120,2,"FLUCTUATING"},["Mortal"]={120,2,"FLUCTUATING"},["Pearlshine"]={80,1,"STABLE"},
 ["Pearl"]={75,1,"STABLE"},["Beachy"]={65,1,"STABLE"},["Heartblade"]={65,1,"STABLE"},
 ["Ornament"]={65,1,"STABLE"},["Sands"]={65,1,"STABLE"},["Icebreaker"]={65,1,"STABLE"},
 ["Batwing"]={40,1,"STABLE"},["Red Luger"]={35,1,"STABLE"},["Elderwood Scythe"]={35,1,"STABLE"},
@@ -104,8 +104,7 @@ local bar=Instance.new("Frame",ui)bar.Size=UDim2.new(0,330,0,66)bar.Position=UDi
 bar.BackgroundColor3=Color3.new(1,1,1)bar.BackgroundTransparency=0.05 bar.Visible=false bar.Active=true bar.Draggable=true
 Instance.new("UICorner",bar).CornerRadius=UDim.new(0,14)
 local bGr=Instance.new("UIGradient",bar)bGr.Rotation=90
-local bs=Instance.new("UIStroke",bar)bs.Thickness=2.5
-local function mkBox(x,w,c1,c2)
+local bs=Instance.new("UIStroke",bar)bs.Thickness=2.5 local function mkBox(x,w,c1,c2)
 local f=Instance.new("Frame",bar)f.Size=UDim2.new(w,-8,0,28)f.Position=UDim2.new(x,4,0,32)f.BackgroundColor3=Color3.fromRGB(35,38,48)f.BackgroundTransparency=0.15
 Instance.new("UICorner",f).CornerRadius=UDim.new(0,8)
 local l=Instance.new("TextLabel",f)l.Size=UDim2.new(1,-6,1,-2)l.Position=UDim2.new(0,3,0,1)l.BackgroundTransparency=1 l.Font=Enum.Font.FredokaOne l.TextScaled=true l.Text="0"l.TextColor3=Color3.new(1,1,1)
