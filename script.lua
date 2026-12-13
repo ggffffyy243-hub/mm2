@@ -1,28 +1,28 @@
 _G.V={
-["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17000,5,"STABLE"},["Traveler's Axe"]={7000,5,"STABLE"},
-["Traveler's Gun"]={4500,5,"STABLE"},["Evergun"]={3400,5,"RECEDING"},["Evergreen"]={2800,5,"RECEDING"},
-["Constellation"]={2500,5,"STABLE"},["Celestial"]={1950,5,"RECEDING"},["Turkey"]={1950,5,"STABLE"},
-["Alienbeam"]={1875,5,"STABLE"},["Raygun"]={1850,5,"STABLE"},["Vampire's Gun"]={1625,5,"STABLE"},
-["Darkshot"]={1450,5,"STABLE"},["Darksword"]={1425,5,"STABLE"},["Vampire's Axe"]={1200,5,"STABLE"},
-["Blossom"]={1160,5,"STABLE"},["Sakura"]={1150,5,"STABLE"},["Snowcannon"]={900,5,"STABLE"},
-["Bauble"]={875,5,"STABLE"},["Sunrise"]={800,5,"STABLE"},["Sunset"]={650,5,"STABLE"},
-["Emberbow"]={525,5,"FLUCTUATING"},["Emberscythe"]={525,5,"FLUCTUATING"},["Soul"]={480,5,"STABLE"},
-["Spirit"]={470,5,"STABLE"},["Rainbow Gun"]={405,4,"STABLE"},["Flora"]={400,4,"STABLE"},
-["Rainbow"]={400,4,"STABLE"},["Xenoknife"]={400,4,"STABLE"},["Xenoshot"]={400,4,"STABLE"},
-["Bloom"]={395,4,"STABLE"},["Heartwand"]={340,4,"STABLE"},["Harvester"]={340,4,"STABLE"},
-["Blizzard"]={250,3,"STABLE"},["Snowstorm"]={250,3,"STABLE"},["Icepiercer"]={250,4,"STABLE"},
-["Flowerwood Gun"]={240,3,"STABLE"},["Ocean"]={235,3,"STABLE"},["Flowerwood"]={235,3,"STABLE"},
-["Waves"]={235,3,"STABLE"},["Corrupt"]={230,3,"STABLE"},["Snow Dagger"]={190,3,"STABLE"},
-["Treat"]={190,3,"STABLE"},["Sweet"]={185,3,"STABLE"},["Bat"]={165,3,"STABLE"},
-["Candy"]={130,3,"STABLE"},["Borealis"]={130,2,"STABLE"},["Embercycle"]={125,2,"FLUCTUATING"},
-["Australis"]={125,2,"STABLE"},["Icecream"]={125,2,"STABLE"},["Watergun"]={125,2,"STABLE"},
-["Immortal"]={120,2,"FLUCTUATING"},["Mortal"]={120,2,"FLUCTUATING"},["Pearlshine"]={80,1,"STABLE"},
-["Pearl"]={75,1,"STABLE"},["Beachy"]={65,1,"STABLE"},["Heartblade"]={65,1,"STABLE"},
-["Ornament"]={65,1,"STABLE"},["Sands"]={65,1,"STABLE"},["Icebreaker"]={65,1,"STABLE"},
+["Nik's Scythe"]={"Priceless"},["Gingerscope"]={17000,5,"RECEDING"},["Traveler's Axe"]={7000,5,"RECEDING"},
+["Traveler's Gun"]={4500,5,"RECEDING"},["Evergun"]={3400,5,"FLUCTUATING"},["Evergreen"]={2800,5,"FLUCTUATING"},
+["Constellation"]={2500,5,"RECEDING"},["Celestial"]={1950,5,"FLUCTUATING"},["Turkey"]={1950,5,"STABLE"},
+["Alienbeam"]={1875,5,"RECEDING"},["Raygun"]={1850,5,"RECEDING"},["Vampire's Gun"]={1625,5,"RISING"},
+["Darkshot"]={1450,5,"RECEDING"},["Darksword"]={1425,5,"RECEDING"},["Vampire's Axe"]={1200,5,"RISING"},
+["Blossom"]={1160,5,"RECEDING"},["Sakura"]={1150,5,"RECEDING"},["Snowcannon"]={900,5,"STABLE"},
+["Bauble"]={875,5,"STABLE"},["Sunrise"]={800,5,"RECEDING"},["Sunset"]={650,5,"RECEDING"},
+["Emberbow"]={525,5,"FLUCTUATING"},["Emberscythe"]={525,5,"FLUCTUATING"},["Soul"]={480,5,"RECEDING"},
+["Spirit"]={470,5,"RECEDING"},["Rainbow Gun"]={405,4,"RECEDING"},["Flora"]={400,4,"RECEDING"},
+["Rainbow"]={400,4,"RECEDING"},["Xenoknife"]={400,4,"RECEDING"},["Xenoshot"]={400,4,"RECEDING"},
+["Bloom"]={395,4,"RECEDING"},["Heartwand"]={340,4,"STABLE"},["Heart Wand"]={340,4,"STABLE"},["Harvester"]={340,4,"STABLE"},
+["Blizzard"]={250,3,"RECEDING"},["Snowstorm"]={250,3,"RECEDING"},["Icepiercer"]={250,4,"STABLE"},
+["Flowerwood Gun"]={240,3,"RECEDING"},["Ocean"]={235,3,"RECEDING"},["Flowerwood"]={235,3,"RECEDING"},
+["Waves"]={235,3,"RECEDING"},["Corrupt"]={230,3,"STABLE"},["Snow Dagger"]={190,3,"STABLE"},
+["Treat"]={190,3,"STABLE"},["Sweet"]={185,3,"STABLE"},["Bat"]={165,3,"RISING"},
+["Candy"]={130,3,"STABLE"},["Borealis"]={130,2,"RECEDING"},["Embercycle"]={125,2,"FLUCTUATING"},
+["Australis"]={125,2,"RECEDING"},["Icecream"]={125,2,"RECEDING"},["Watergun"]={125,2,"RECEDING"},
+["Immortal"]={120,2,"FLUCTUATING"},["Mortal"]={120,2,"FLUCTUATING"},["Pearlshine"]={80,1,"RECEDING"},
+["Pearl"]={75,1,"RECEDING"},["Beachy"]={65,1,"RECEDING"},["Heartblade"]={65,1,"RECEDING"},
+["Ornament"]={65,1,"RECEDING"},["Sands"]={65,1,"RECEDING"},["Icebreaker"]={65,1,"STABLE"}
+} local T={
 ["Batwing"]={40,1,"STABLE"},["Red Luger"]={35,1,"STABLE"},["Elderwood Scythe"]={35,1,"STABLE"},
 ["Swirly Axe"]={35,1,"STABLE"},["Darkbringer"]={32,1,"STABLE"},["Elderwood Revolver"]={32,1,"STABLE"},
-["Iceblaster"]={32,1,"STABLE"},["Lightbringer"]={32,1,"STABLE"},["Phantom"]={32,1,"STABLE"}
-} local T={
+["Iceblaster"]={32,1,"STABLE"},["Lightbringer"]={32,1,"STABLE"},["Phantom"]={32,1,"STABLE"},
 ["Spectre"]={32,1},["Candleflame"]={30,1},["Elderwood Blade"]={30,1},["Makeshift"]={30,1},["Sugar"]={30,1},["Hallowscythe"]={30,1},
 ["Green Luger"]={23,1},["Amerilaser"]={22,1},["Laser"]={22,1},["Hallowgun"]={20,1},["Luger"]={20,1},["Nightblade"]={20,1},
 ["Shark"]={20,1},["Icebeam"]={18,1},["Plasmabeam"]={18,1},["Swirly Gun"]={18,1},["BattleAxe II"]={17,1},["Blaster"]={17,1},
@@ -39,21 +39,24 @@ _G.V={
 ["Blue Seer"]={3,1},["Purple Seer"]={3,1},["Red Seer"]={3,1},["Seer"]={3,1},["Splitter"]={3,1},["Orange Seer"]={2,1},["Yellow Seer"]={2,1}
 }
 for k,v in pairs(T)do _G.V[k]=v end local C={
-["Chroma Traveler's Gun"]={135000},["Chroma Evergun"]={52000},["Chroma Evergreen"]={42000},["Chroma Bauble"]={32000},
-["Chroma Constellation"]={28500},["Chroma Vampire's Gun"]={24000},["Chroma Alienbeam"]={19500},["Chroma Raygun"]={12500},
-["Chroma Sunrise"]={8500},["Chroma Snowcannon"]={7750},["Chroma Emberscythe"]={6250},["Chroma Blizzard"]={5500},
-["Chroma Sunset"]={5500},["Chroma Emberbow"]={4750},["Chroma Snowstorm"]={4250},["Chroma Heartwand"]={3500},
-["Chroma Snow Dagger"]={2350},["Chroma Watergun"]={2300},["Chroma Ornament"]={1875},["Chroma Dye"]={1775},
-["Chroma Sweet"]={1725},["Chroma Embercycle"]={1600},["Chroma Icecream"]={1400},["Chroma Immortal"]={1100},
-["Chroma Mortal"]={1100},["Chroma Sands"]={850},["Chroma Beachy"]={800},["Chroma Darkbringer"]={65},
-["Chroma Lightbringer"]={60},["Chroma Luger"]={50},["Chroma Candleflame"]={40},["Chroma Laser"]={40},
-["Chroma Elderwood Blade"]={37},["Chroma Swirly Gun"]={35},["Chroma Deathshard"]={33},["Chroma Cookiecane"]={32},
-["Chroma Fang"]={32},["Chroma Gemstone"]={32},["Chroma Shark"]={32},["Chroma Slasher"]={30},
-["Chroma Heat"]={28},["Chroma Seer"]={27},["Chroma Tides"]={27},["Chroma Gingerblade"]={25},["Chroma Saw"]={23}
+["Chroma Traveler's Gun"]={135000,5,"RECEDING"},["Chroma Evergun"]={52000,5,"RECEDING"},["Chroma Evergreen"]={42000,5,"RECEDING"},
+["Chroma Bauble"]={31000,5,"RECEDING"},["Chroma Constellation"]={28000,5,"RECEDING"},["Chroma Vampire's Gun"]={24000,5,"RISING"},
+["Chroma Alienbeam"]={19500,5,"RISING"},["Chroma Raygun"]={12500,5,"RECEDING"},["Chroma Sunrise"]={8500,5,"RECEDING"},
+["Chroma Snowcannon"]={7750,5,"RECEDING"},["Chroma Emberscythe"]={6250,5,"FLUCTUATING"},["Chroma Sunset"]={5600,5,"RISING"},
+["Chroma Blizzard"]={5500,5,"RISING"},["Chroma Emberbow"]={4750,5,"FLUCTUATING"},["Chroma Snowstorm"]={4250,5,"RISING"},
+["Chroma Heartwand"]={3500,5,"RECEDING"},["Chroma Heart Wand"]={3500,5,"RECEDING"},["Chroma Snow Dagger"]={2350,4,"RECEDING"},["Chroma Watergun"]={2300,4,"RECEDING"},
+["Chroma Ornament"]={1875,4,"RISING"},["Chroma Dye"]={1775,4,"RECEDING"},["Chroma Sweet"]={1725,4,"RECEDING"},
+["Chroma Embercycle"]={1500,4,"FLUCTUATING"},["Chroma Icecream"]={1400,4,"RECEDING"},["Chroma Immortal"]={1125,4,"RISING"},
+["Chroma Mortal"]={1125,4,"RISING"},["Chroma Sands"]={850,4,"RECEDING"},["Chroma Beachy"]={800,4,"RECEDING"},
+["Chroma Darkbringer"]={65,1,"RECEDING"},["Chroma Lightbringer"]={60,1,"RECEDING"},["Chroma Luger"]={50,1,"RECEDING"},
+["Chroma Candleflame"]={40,1,"RECEDING"},["Chroma Laser"]={40,1,"RECEDING"},["Chroma Elderwood Blade"]={37,1,"RECEDING"},
+["Chroma Swirly Gun"]={35,1,"RECEDING"},["Chroma Deathshard"]={33,1,"RECEDING"},["Chroma Cookiecane"]={32,1,"RECEDING"},
+["Chroma Fang"]={32,1,"RECEDING"},["Chroma Gemstone"]={32,1,"RECEDING"},["Chroma Shark"]={32,1,"RECEDING"},
+["Chroma Slasher"]={30,1,"RECEDING"},["Chroma Heat"]={28,1,"RECEDING"},["Chroma Seer"]={27,1,"RECEDING"},
+["Chroma Tides"]={27,1,"RECEDING"},["Chroma Gingerblade"]={25,1,"RECEDING"},["Chroma Saw"]={23,1,"RECEDING"},
+["Chroma Boneblade"]={22,1,"RECEDING"}
 }
-for k,v in pairs(C)do _G.V[k]=v end
-
-local RU={
+for k,v in pairs(C)do _G.V[k]=v end local RU={
 ["Проникатель льда"]="Icepiercer",["Жнец"]="Harvester",["Сахар"]="Sugar",["Конфета"]="Candy",["Конфеты"]="Candy",
 ["Летучее крыло"]="Batwing",["Летучий крыло"]="Batwing",["Летучии крыло"]="Batwing",["Ледяное крыло"]="Icewing",
 ["Ледяные крылья"]="Icewing",["Ледоруб"]="Icebreaker",["Ледокол"]="Icebreaker",["Сердцеед"]="Heartblade",
@@ -69,9 +72,7 @@ local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local TS=game:GetService("TweenService")
 for _,v in ipairs(G:GetDescendants())do if v.Name=="ValTag"or v.Name=="TrTag"or v.Name=="ValStroke"then v:Destroy()end end
 if G:FindFirstChild("MM2ValUI")then G.MM2ValUI:Destroy()end
-local ui=Instance.new("ScreenGui",G)ui.Name="MM2ValUI"ui.IgnoreGuiInset=true ui.ResetOnSpawn=false ui.DisplayOrder=999
-
-local bg=Instance.new("Frame",ui)bg.Size=UDim2.new(1,0,1,0)bg.BackgroundColor3=Color3.new(1,1,1)bg.BackgroundTransparency=0 bg.ZIndex=50
+local ui=Instance.new("ScreenGui",G)ui.Name="MM2ValUI"ui.IgnoreGuiInset=true ui.ResetOnSpawn=false ui.DisplayOrder=999 local bg=Instance.new("Frame",ui)bg.Size=UDim2.new(1,0,1,0)bg.BackgroundColor3=Color3.new(1,1,1)bg.BackgroundTransparency=0 bg.ZIndex=50
 TS:Create(bg,TweenInfo.new(0.25),{BackgroundColor3=Color3.fromRGB(35,10,60),BackgroundTransparency=0.2}):Play()
 local gr=Instance.new("UIGradient",bg)gr.Rotation=45 gr.Color=ColorSequence.new(Color3.fromRGB(85,15,135),Color3.fromRGB(15,5,30))
 local function mkGo(x,y,sz,rot)
@@ -86,8 +87,7 @@ local box=Instance.new("Frame",bg)box.Size=UDim2.new(0,340,0,96)box.Position=UDi
 Instance.new("UICorner",box).CornerRadius=UDim.new(0,10)
 local bs0=Instance.new("UIStroke",box)bs0.Color=Color3.fromRGB(20,10,30)bs0.Thickness=4
 local t1=Instance.new("TextLabel",box)t1.Size=UDim2.new(1,-16,0,52)t1.Position=UDim2.new(0,8,0,6)t1.BackgroundTransparency=1 t1.Font=Enum.Font.GothamBlack t1.TextScaled=true t1.Text="★ MM2 VALUES ★"t1.TextColor3=Color3.new(1,1,1)t1.ZIndex=53
-Instance.new("UIStroke",t1).Thickness=3
-local t2=Instance.new("TextLabel",box)t2.Size=UDim2.new(1,-20,0,26)t2.Position=UDim2.new(0,10,0,60)t2.BackgroundColor3=Color3.fromRGB(25,15,35)t2.Font=Enum.Font.GothamBlack t2.TextScaled=true t2.Text="➔ TO BE CONTINUED..."t2.TextColor3=Color3.fromRGB(255,220,70)t2.ZIndex=53
+Instance.new("UIStroke",t1).Thickness=3 local t2=Instance.new("TextLabel",box)t2.Size=UDim2.new(1,-20,0,26)t2.Position=UDim2.new(0,10,0,60)t2.BackgroundColor3=Color3.fromRGB(25,15,35)t2.Font=Enum.Font.GothamBlack t2.TextScaled=true t2.Text="➔ TO BE CONTINUED..."t2.TextColor3=Color3.fromRGB(255,220,70)t2.ZIndex=53
 Instance.new("UICorner",t2).CornerRadius=UDim.new(0,6)
 TS:Create(box,TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-170,0.5,-48)}):Play()
 task.delay(2.7,function()
@@ -121,8 +121,7 @@ local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105)
 
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
-local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
-local function findSlot(o)local p=o.Parent while p and p~=G do if p:IsA("GuiObject")and p.AbsoluteSize.X>=60 and p.AbsoluteSize.Y>=65 and p.AbsoluteSize.X<=260 and p.AbsoluteSize.Y<=260 then return p end p=p.Parent end return o.Parent end local BAN={["Цветок"]=true,["Закат"]=true}
+local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local BAN={["Цветок"]=true,["Закат"]=true}
 
 local function badCol(c)
 local r,g,b=c.R*255,c.G*255,c.B*255
@@ -142,21 +141,32 @@ local p=o.Parent
 if p and p:IsA("GuiObject")and p.BackgroundTransparency<0.5 and badCol(p.BackgroundColor3)then return true end
 return false
 end
-task.spawn(function()
-while _G.RunId==myRun and task.wait(0.6)do
+
+local function isChroma(card,lbl)
+local g=lbl:FindFirstChildOfClass("UIGradient")or(lbl.Parent and lbl.Parent:FindFirstChildOfClass("UIGradient"))or card:FindFirstChildOfClass("UIGradient")
+if g and #g.Color.Keypoints>=3 then return true end
+for _,c in ipairs(card:GetChildren())do
+local cg=c:FindFirstChildOfClass("UIGradient")
+if cg and #cg.Color.Keypoints>=3 then return true end
+end
+return false
+end
+
+local busy=false
+local function upd()
+if busy or _G.RunId~=myRun then return end
+busy=true
 pcall(function()
 local act,myS,thS,myP,thP,vTags,vTr=false,0,0,false,false,{},{}
 for _,g in ipairs(G:GetChildren())do
-if g:IsA("ScreenGui")and g.Enabled and g.Name~="MM2ValUI"and g.Name~="Chat"and g.Name~="BubbleChat"then
+if g:IsA("ScreenGui")and g.Enabled and g.Name~="MM2ValUI"and g.Name~="Chat"and g.Name~="BubbleChat"and g.Name~="Freecam"and g.Name~="TopBar"then
 local isTr=g.Name:find("Trade")~=nil
 if isTr then for _,f in ipairs(g:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end
 for _,o in ipairs(g:GetDescendants())do
-if o:IsA("TextLabel")and o.Parent and o.Name~="ValTag"and o.Name~="TrTag"then
+if o:IsA("TextLabel")and o.Visible and o.Parent and o.Name~="ValTag"and o.Name~="TrTag"then
 local t=o.Text:gsub("^%s*(.-)%s*$","%1")
-local d=_G.V[t]or(RU[t]and _G.V[RU[t]])
-if d and vis(o)and not isLow(o)then
-if t=="Laser"and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1,"STABLE"}end
-local offer=nil
+local base=RU[t]or t
+if(_G.V[base]or _G.V["Chroma "..base])and vis(o)and not isLow(o)then local offer=nil
 if isTr then local pr=o.Parent while pr and pr~=g do if pr.Name=="YourOffer"or pr.Name=="TheirOffer"then offer=pr.Name break end pr=pr.Parent end end
 local inOffer=(offer~=nil)
 local card=o.Parent
@@ -167,6 +177,10 @@ end
 if inOffer and card and card.Parent and card.Parent:IsA("GuiObject")and card.Parent.AbsoluteSize.Y>card.AbsoluteSize.Y and card.Parent.AbsoluteSize.Y<=450 then card=card.Parent end
 if card and card~=g and not vTags[card]then
 vTags[card]=true
+local ch=isChroma(card,o)
+local d=(ch and _G.V["Chroma "..base])or _G.V[base]
+if t=="Laser"and not ch and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1,"STABLE"}end
+if d then
 local q=qty(card)
 local l=card:FindFirstChild("ValTag")or Instance.new("TextLabel",card)
 l.Name="ValTag"l.ZIndex=10 l.BackgroundTransparency=1 l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextXAlignment=Enum.TextXAlignment.Left l.TextColor3=Color3.new(1,1,1)
@@ -199,6 +213,7 @@ end
 end
 end
 end
+end
 for _,v in ipairs(G:GetDescendants())do
 if v.Name=="ValTag"and not vTags[v.Parent]then v:Destroy()end
 if(v.Name=="TrTag"or v.Name=="ValStroke")and not vTr[v.Parent]then v:Destroy()end
@@ -215,5 +230,7 @@ else stL.Text="⚖ FAIR TRADE ⚖"dfL.Text="0"stL.TextColor3=Color3.fromRGB(130,
 dfL.TextColor3=stL.TextColor3
 end
 end)
+busy=false
 end
-end)
+
+task.spawn(function()while _G.RunId==myRun and task.wait(0.35)do upd()end end)
