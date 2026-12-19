@@ -1,9 +1,9 @@
 local R,I,S="RECEDING","RISING","STABLE"
 _G.V={
-["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={16500,5,4,R},["Traveler's Axe"]={6700,5,5,R},
-["Traveler's Gun"]={4300,5,5,R},["Evergun"]={3400,5,4,S},["Evergreen"]={2800,5,4,S},
-["Constellation"]={2500,5,4,S},["Celestial"]={1925,5,4,S},["Turkey"]={1950,5,4,S},
-["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},["Vampire's Gun"]={1625,5,4,S},
+["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={16500,5,4,R},["Traveler's Axe"]={6500,5,5,R},
+["Traveler's Gun"]={4200,5,5,R},["Evergun"]={3450,5,4,I},["Evergreen"]={2850,5,4,I},
+["Constellation"]={2525,5,4,S},["Celestial"]={1950,5,4,S},["Turkey"]={1950,5,4,S},
+["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},["Vampire's Gun"]={1600,5,4,S},
 ["Darkshot"]={1450,5,4,S},["Darksword"]={1425,5,4,S},["Vampire's Axe"]={1200,5,4,S},
 ["Blossom"]={1160,5,4,S},["Sakura"]={1150,5,4,S},["Snowcannon"]={900,5,3,S},
 ["Bauble"]={875,5,4,S},["Sunrise"]={800,5,4,S},["Sunset"]={650,5,3,S},
@@ -28,8 +28,7 @@ _G.V={
 ["Makeshift"]={30,1,2,S},["Sugar"]={30,1,2,S},["Hallowscythe"]={30,1,2,S},
 ["Green Luger"]={23,1,2,S},["Amerilaser"]={22,1,2,S},["Laser"]={22,1,2,S},
 ["Hallowgun"]={20,1,2,S},["Luger"]={20,1,2,S},["Nightblade"]={20,1,2,S},
-["Shark"]={20,1,2,S},["Icebeam"]={18,1,2,S},["Plasmabeam"]={18,1,2,S},
-["Swirly Gun"]={18,1,2,S},["BattleAxe II"]={17,1,2,S},["Blaster"]={17,1,2,S},
+["Shark"]={20,1,2,S},["Icebeam"]={18,1,2,S},["Plasmabeam"]={18,1,2,S}, ["Swirly Gun"]={18,1,2,S},["BattleAxe II"]={17,1,2,S},["Blaster"]={17,1,2,S},
 ["Ginger Luger"]={17,1,2,S},["Pixel"]={17,1,2,S},["Logchopper"]={17,1,2,S},
 ["Gemstone"]={15,1,2,S},["Iceflake"]={15,1,2,S},["Old Glory"]={15,1,2,S},
 ["Plasmablade"]={15,1,2,S},["Slasher"]={15,1,2,S},["Vampire's Edge"]={15,1,2,S},
@@ -61,8 +60,7 @@ local C={
 ["Chroma Evergreen"]={43000,5,8,I},["Chroma Bauble"]={30000,5,7,R},
 ["Chroma Constellation"]={27500,5,7,R},["Chroma Vampire's Gun"]={24000,5,7,I},
 ["Chroma Alienbeam"]={19500,5,6,I},["Chroma Raygun"]={12500,5,6,R},
-["Chroma Sunrise"]={8600,5,6,I},["Chroma Snowcannon"]={7750,5,6,R},
-["Chroma Emberscythe"]={6250,5,5,R},["Chroma Sunset"]={5750,5,5,I},
+["Chroma Sunrise"]={8600,5,6,I},["Chroma Snowcannon"]={7750,5,6,R}, ["Chroma Emberscythe"]={6250,5,5,R},["Chroma Sunset"]={5750,5,5,I},
 ["Chroma Blizzard"]={5500,5,5,I},["Chroma Emberbow"]={4750,5,5,R},
 ["Chroma Snowstorm"]={4250,5,5,I},["Chroma Heartwand"]={3500,5,5,R},
 ["Chroma Heart Wand"]={3500,5,5,R},["Chroma Snow Dagger"]={2350,4,4,R},
@@ -95,8 +93,7 @@ local RU={
 ["Коса из Старого Дерева"]="Elderwood Scythe",["Револьвер старейшины"]="Elderwood Revolver",
 ["Клинок старейшины"]="Elderwood Blade",["Лазер"]="Laser",["Акула"]="Shark",
 ["Ночной клинок"]="Nightblade",["Пламя"]="Flames",["Тепло"]="Heat",["Прилив"]="Tides",
-["Клык"]="Fang",["Пила"]="Saw",["Призрак"]="Ghost",["Кровь"]="Blood",
-["Коса Ника"]="Nik's Scythe",["Искажённый"]="Corrupt",["Коррумпированный"]="Corrupt",
+["Клык"]="Fang",["Пила"]="Saw",["Призрак"]="Ghost",["Кровь"]="Blood", ["Коса Ника"]="Nik's Scythe",["Искажённый"]="Corrupt",["Коррумпированный"]="Corrupt",
 ["Песок"]="Sands",["Затененный"]="Shadow",["Затенённый"]="Shadow",["Смертный"]="Mortal"
 } _G.RunId=(_G.RunId or 0)+1 local myRun=_G.RunId
 local G=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
@@ -120,8 +117,7 @@ local bs0=Instance.new("UIStroke",box)bs0.Color=Color3.fromRGB(20,10,30)bs0.Thic
 local t1=Instance.new("TextLabel",box)t1.Size=UDim2.new(1,-16,0,52)t1.Position=UDim2.new(0,8,0,6)t1.BackgroundTransparency=1 t1.Font=Enum.Font.GothamBlack t1.TextScaled=true t1.Text="★ MM2 VALUES ★"t1.TextColor3=Color3.new(1,1,1)t1.ZIndex=53
 Instance.new("UIStroke",t1).Thickness=3
 local t2=Instance.new("TextLabel",box)t2.Size=UDim2.new(1,-20,0,26)t2.Position=UDim2.new(0,10,0,60)t2.BackgroundColor3=Color3.fromRGB(25,15,35)t2.Font=Enum.Font.GothamBlack t2.TextScaled=true t2.Text="➔ TO BE CONTINUED..."t2.TextColor3=Color3.fromRGB(255,220,70)t2.ZIndex=53
-Instance.new("UICorner",t2).CornerRadius=UDim.new(0,6)
-TS:Create(box,TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-170,0.5,-48)}):Play()
+Instance.new("UICorner",t2).CornerRadius=UDim.new(0,6) TS:Create(box,TweenInfo.new(0.35,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-170,0.5,-48)}):Play()
 task.delay(2.7,function()
 TS:Create(box,TweenInfo.new(0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.new(1.5,0,0.5,-48)}):Play()
 TS:Create(bg,TweenInfo.new(0.35),{BackgroundTransparency=1}):Play()
@@ -149,8 +145,7 @@ local myL=mkBox(0,0.34,Color3.fromRGB(130,255,170),Color3.fromRGB(40,210,95))
 local dfL=mkBox(0.34,0.32)
 local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105)) local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
-local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
-local BAN={["Цветок"]=true,["Закат"]=true}
+local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end local BAN={["Цветок"]=true,["Закат"]=true}
 local function badCol(c)local r,g,b=c.R*255,c.G*255,c.B*255
 if b>120 and r>180 then return false end
 if math.abs(r-g)<22 and math.abs(g-b)<22 and r>95 and r<215 then return true end
