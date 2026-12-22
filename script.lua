@@ -1,4 +1,28 @@
-local T={
+local R,I,S="RECEDING","RISING","STABLE"
+_G.V={
+["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={17000,6,4,I},["Traveler's Axe"]={6500,6,5,S},
+["Traveler's Gun"]={4150,5,5,S},["Evergun"]={3600,6,4,I},["Evergreen"]={3000,6,4,I},
+["Constellation"]={2600,5,4,S},["Celestial"]={2000,5,4,S},["Turkey"]={1950,5,4,S},
+["Gingermint"]={1900,6,6,R},["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},
+["Vampire's Gun"]={1500,5,4,S},["Darkshot"]={1450,5,4,S},["Darksword"]={1425,5,4,S},
+["Vampire's Axe"]={1200,5,4,S},["Blossom"]={1160,5,4,S},["Sakura"]={1150,5,4,S},
+["Snowcannon"]={900,5,3,S},["Bauble"]={875,5,4,S},["Sunrise"]={800,5,4,S},
+["Sunset"]={650,5,3,S},["Emberbow"]={525,5,3,R},["Emberscythe"]={525,5,3,R},
+["Cookiegun"]={500,5,4,I},["Soul"]={480,5,3,S},["Spirit"]={470,5,3,S},
+["Rainbow Gun"]={405,4,3,S},["Flora"]={400,4,3,S},["Rainbow"]={400,4,3,S},
+["Xenoknife"]={400,4,3,S},["Xenoshot"]={400,4,3,S},["Swirlypop"]={400,5,4,I},
+["Bloom"]={395,4,3,S},["Heartwand"]={340,4,3,S},["Heart Wand"]={340,4,3,S},
+["Harvester"]={340,3,2,S},["Blizzard"]={250,3,3,S},["Snowstorm"]={250,3,3,S},
+["Icepiercer"]={250,3,2,S},["Flowerwood Gun"]={240,3,3,S},["Flowerwood"]={235,3,3,S},
+["Ocean"]={235,3,3,S},["Waves"]={230,3,3,S},["Corrupt"]={230,3,4,S},
+["Snow Dagger"]={200,3,3,S},["Treat"]={200,3,3,S},["Icing"]={200,4,4,I},
+["Sweet"]={195,3,3,S},["Bat"]={165,3,2,S},["Borealis"]={130,2,3,S},
+["Candy"]={130,2,2,S},["Embercycle"]={125,2,3,R},["Australis"]={125,2,3,S},
+["Icecream"]={125,2,3,S},["Watergun"]={125,2,3,S},["Immortal"]={120,2,3,R},
+["Mortal"]={120,2,3,R},["Pearlshine"]={80,1,3,S},["Pearl"]={75,1,3,S},
+["Beachy"]={65,1,2,S},["Heartblade"]={65,1,2,S},["Ornament"]={65,1,2,S},
+["Sands"]={65,1,2,S},["Icebreaker"]={65,1,2,S}
+} local T={
 ["Batwing"]={40,1,2,S},["Red Luger"]={35,1,2,S},["Elderwood Scythe"]={35,1,2,S},
 ["Swirly Axe"]={35,1,2,S},["Darkbringer"]={32,1,2,S},["Elderwood Revolver"]={32,1,2,S},
 ["Iceblaster"]={32,1,2,S},["Lightbringer"]={32,1,2,S},["Phantom"]={32,1,2,S},
@@ -33,8 +57,7 @@ for k,v in pairs(T)do _G.V[k]=v end local T2={
 ["Blue Seer"]={3,1,1,S},["Purple Seer"]={3,1,1,S},["Red Seer"]={3,1,1,S},
 ["Seer"]={3,1,1,S},["Splitter"]={3,1,2,S},["Orange Seer"]={2,1,1,S},["Yellow Seer"]={2,1,1,S}
 }
-for k,v in pairs(T2)do _G.V[k]=v end
-local C={
+for k,v in pairs(T2)do _G.V[k]=v end local C={
 ["Chroma Traveler's Gun"]={135000,5,9,R},["Chroma Evergun"]={52000,5,8,R},
 ["Chroma Evergreen"]={43000,5,8,I},["Chroma Bauble"]={30000,5,7,R},
 ["Chroma Constellation"]={27500,5,7,R},["Chroma Vampire's Gun"]={24000,5,7,I},
@@ -104,8 +127,7 @@ task.delay(2.7,function()
 TS:Create(box,TweenInfo.new(0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.new(1.5,0,0.5,-48)}):Play()
 TS:Create(bg,TweenInfo.new(0.35),{BackgroundTransparency=1}):Play()
 task.wait(0.4)if bg then bg:Destroy()end
-end)
-local ck=Instance.new("TextLabel",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)
+end) local ck=Instance.new("TextLabel",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)
 ck.BackgroundColor3=Color3.fromRGB(25,115,245)ck.Text="✓"ck.Font=Enum.Font.FredokaOne ck.TextSize=30 ck.TextColor3=Color3.new(1,1,1)ck.Active=true ck.Draggable=true
 Instance.new("UICorner",ck).CornerRadius=UDim.new(0,8)local cks=Instance.new("UIStroke",ck)cks.Color=Color3.fromRGB(10,45,110)cks.Thickness=2
 local bar=Instance.new("Frame",ui)bar.Size=UDim2.new(0,330,0,66)bar.Position=UDim2.new(0.5,-165,0,8)
@@ -125,7 +147,8 @@ local stL=Instance.new("TextLabel",bar)stL.Size=UDim2.new(1,-16,0,24)stL.Positio
 Instance.new("UIStroke",stL).Thickness=1.8
 local myL=mkBox(0,0.34,Color3.fromRGB(130,255,170),Color3.fromRGB(40,210,95))
 local dfL=mkBox(0.34,0.32)
-local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105)) local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
+local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105))
+local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
 local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
 local BAN={["Цветок"]=true,["Закат"]=true}
@@ -157,8 +180,7 @@ Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)
 local st=Instance.new("UIStroke",f)st.Color=Color3.new(1,1,1)st.Thickness=1.8
 local c=Instance.new("TextLabel",f)c.Name="Tx"c.Size=UDim2.new(1,-2,1,-2)c.Position=UDim2.new(0,1,0,1)c.BackgroundTransparency=1 c.Font=Enum.Font.FredokaOne c.TextScaled=true c.Text=tostring(val)c.TextColor3=Color3.new(1,1,1)c.ZIndex=12
 local ts=Instance.new("UIStroke",c)ts.Color=Color3.fromRGB(15,15,25)ts.Thickness=2
-end
-local busy=false
+end local busy=false
 local function upd()
 if busy or _G.RunId~=myRun then return end
 busy=true
