@@ -1,27 +1,25 @@
 local R,I,S="RECEDING","RISING","STABLE"
 _G.V={
-["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={17000,6,4,I},["Traveler's Axe"]={6500,6,5,S},
-["Traveler's Gun"]={4150,5,5,S},["Evergun"]={3600,6,4,I},["Evergreen"]={3000,6,4,I},
-["Constellation"]={2600,5,4,S},["Celestial"]={2000,5,4,S},["Turkey"]={1950,5,4,S},
-["Gingermint"]={1900,6,6,R},["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},
-["Vampire's Gun"]={1500,5,4,S},["Darkshot"]={1450,5,4,S},["Darksword"]={1425,5,4,S},
-["Vampire's Axe"]={1200,5,4,S},["Blossom"]={1160,5,4,S},["Sakura"]={1150,5,4,S},
-["Snowcannon"]={900,5,3,S},["Bauble"]={875,5,4,S},["Sunrise"]={800,5,4,S},
-["Sunset"]={650,5,3,S},["Emberbow"]={525,5,3,R},["Emberscythe"]={525,5,3,R},
-["Cookiegun"]={500,5,4,I},["Soul"]={480,5,3,S},["Spirit"]={470,5,3,S},
-["Rainbow Gun"]={405,4,3,S},["Flora"]={400,4,3,S},["Rainbow"]={400,4,3,S},
-["Xenoknife"]={400,4,3,S},["Xenoshot"]={400,4,3,S},["Swirlypop"]={400,5,4,I},
-["Bloom"]={395,4,3,S},["Heartwand"]={340,4,3,S},["Heart Wand"]={340,4,3,S},
-["Harvester"]={340,3,2,S},["Blizzard"]={250,3,3,S},["Snowstorm"]={250,3,3,S},
-["Icepiercer"]={250,3,2,S},["Flowerwood Gun"]={240,3,3,S},["Flowerwood"]={235,3,3,S},
-["Ocean"]={235,3,3,S},["Waves"]={230,3,3,S},["Corrupt"]={230,3,4,S},
-["Snow Dagger"]={200,3,3,S},["Treat"]={200,3,3,S},["Icing"]={200,4,4,I},
-["Sweet"]={195,3,3,S},["Bat"]={165,3,2,S},["Borealis"]={130,2,3,S},
-["Candy"]={130,2,2,S},["Embercycle"]={125,2,3,R},["Australis"]={125,2,3,S},
-["Icecream"]={125,2,3,S},["Watergun"]={125,2,3,S},["Immortal"]={120,2,3,R},
-["Mortal"]={120,2,3,R},["Pearlshine"]={80,1,3,S},["Pearl"]={75,1,3,S},
-["Beachy"]={65,1,2,S},["Heartblade"]={65,1,2,S},["Ornament"]={65,1,2,S},
-["Sands"]={65,1,2,S},["Icebreaker"]={65,1,2,S}
+["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={16500,5,4,R},["Traveler's Axe"]={6700,5,5,R},
+["Traveler's Gun"]={4300,5,5,R},["Evergun"]={3400,5,4,S},["Evergreen"]={2800,5,4,S},
+["Constellation"]={2500,5,4,S},["Celestial"]={1925,5,4,S},["Turkey"]={1950,5,4,S},
+["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},["Vampire's Gun"]={1625,5,4,S},
+["Darkshot"]={1450,5,4,S},["Darksword"]={1425,5,4,S},["Vampire's Axe"]={1200,5,4,S},
+["Blossom"]={1160,5,4,S},["Sakura"]={1150,5,4,S},["Snowcannon"]={900,5,3,S},
+["Bauble"]={875,5,4,S},["Sunrise"]={800,5,4,S},["Sunset"]={650,5,3,S},
+["Emberbow"]={525,5,3,R},["Emberscythe"]={525,5,3,R},["Soul"]={480,5,3,S},
+["Spirit"]={470,5,3,S},["Rainbow Gun"]={405,4,3,S},["Flora"]={400,4,3,S},
+["Rainbow"]={400,4,3,S},["Xenoknife"]={400,4,3,S},["Xenoshot"]={400,4,3,S},
+["Bloom"]={395,4,3,S},["Heartwand"]={340,4,3,S},["Heart Wand"]={340,4,3,S},["Harvester"]={340,3,2,S},
+["Blizzard"]={250,3,3,S},["Snowstorm"]={250,3,3,S},["Icepiercer"]={250,3,2,S},
+["Flowerwood Gun"]={240,3,3,S},["Flowerwood"]={235,3,3,S},["Ocean"]={235,3,3,S},
+["Waves"]={230,3,3,S},["Corrupt"]={230,3,4,S},["Snow Dagger"]={200,3,3,S},
+["Treat"]={200,3,3,S},["Sweet"]={195,3,3,S},["Bat"]={165,3,2,S},
+["Borealis"]={130,2,3,S},["Candy"]={130,2,2,S},["Embercycle"]={125,2,3,R},
+["Australis"]={125,2,3,S},["Icecream"]={125,2,3,S},["Watergun"]={125,2,3,S},
+["Immortal"]={120,2,3,R},["Mortal"]={120,2,3,R},["Pearlshine"]={80,1,3,S},
+["Pearl"]={75,1,3,S},["Beachy"]={65,1,2,S},["Heartblade"]={65,1,2,S},
+["Ornament"]={65,1,2,S},["Sands"]={65,1,2,S},["Icebreaker"]={65,1,2,S}
 } local T={
 ["Batwing"]={40,1,2,S},["Red Luger"]={35,1,2,S},["Elderwood Scythe"]={35,1,2,S},
 ["Swirly Axe"]={35,1,2,S},["Darkbringer"]={32,1,2,S},["Elderwood Revolver"]={32,1,2,S},
@@ -57,7 +55,8 @@ for k,v in pairs(T)do _G.V[k]=v end local T2={
 ["Blue Seer"]={3,1,1,S},["Purple Seer"]={3,1,1,S},["Red Seer"]={3,1,1,S},
 ["Seer"]={3,1,1,S},["Splitter"]={3,1,2,S},["Orange Seer"]={2,1,1,S},["Yellow Seer"]={2,1,1,S}
 }
-for k,v in pairs(T2)do _G.V[k]=v end local C={
+for k,v in pairs(T2)do _G.V[k]=v end
+local C={
 ["Chroma Traveler's Gun"]={135000,5,9,R},["Chroma Evergun"]={52000,5,8,R},
 ["Chroma Evergreen"]={43000,5,8,I},["Chroma Bauble"]={30000,5,7,R},
 ["Chroma Constellation"]={27500,5,7,R},["Chroma Vampire's Gun"]={24000,5,7,I},
@@ -127,7 +126,8 @@ task.delay(2.7,function()
 TS:Create(box,TweenInfo.new(0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Position=UDim2.new(1.5,0,0.5,-48)}):Play()
 TS:Create(bg,TweenInfo.new(0.35),{BackgroundTransparency=1}):Play()
 task.wait(0.4)if bg then bg:Destroy()end
-end) local ck=Instance.new("TextLabel",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)
+end)
+local ck=Instance.new("TextLabel",ui)ck.Size=UDim2.new(0,44,0,44)ck.Position=UDim2.new(0,14,0,55)
 ck.BackgroundColor3=Color3.fromRGB(25,115,245)ck.Text="✓"ck.Font=Enum.Font.FredokaOne ck.TextSize=30 ck.TextColor3=Color3.new(1,1,1)ck.Active=true ck.Draggable=true
 Instance.new("UICorner",ck).CornerRadius=UDim.new(0,8)local cks=Instance.new("UIStroke",ck)cks.Color=Color3.fromRGB(10,45,110)cks.Thickness=2
 local bar=Instance.new("Frame",ui)bar.Size=UDim2.new(0,330,0,66)bar.Position=UDim2.new(0.5,-165,0,8)
@@ -147,116 +147,23 @@ local stL=Instance.new("TextLabel",bar)stL.Size=UDim2.new(1,-16,0,24)stL.Positio
 Instance.new("UIStroke",stL).Thickness=1.8
 local myL=mkBox(0,0.34,Color3.fromRGB(130,255,170),Color3.fromRGB(40,210,95))
 local dfL=mkBox(0.34,0.32)
-local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105))
+local thL=mkBox(0.66,0.34,Color3.fromRGB(255,150,180),Color3.fromRGB(235,65,105)) if _G.MM2Conns then for _,c in ipairs(_G.MM2Conns)do pcall(function()c:Disconnect()end)end end
+_G.MM2Conns={}local function addC(s,f)local c=s:Connect(f)table.insert(_G.MM2Conns,c)return c end
 local function fmt(n)local s=tostring(n)while true do local k s,k=s:gsub("^(-?%d+)(%d%d%d)","%1,%2")if k==0 then break end end return s end
 local function vis(o)while o and o~=G do if o:IsA("GuiObject")and not o.Visible then return false end o=o.Parent end return true end
 local function qty(s)for _,c in ipairs(s:GetDescendants())do if c:IsA("TextLabel")and c.Name~="ValTag"and c.Name~="TrTag"and c.Visible then local n=c.Text:gsub("%s+",""):match("^[xX×](%d+)$")if n and tonumber(n)>1 then return tonumber(n)end end end return 1 end
-local BAN={["Цветок"]=true,["Закат"]=true}
-local function badCol(c)local r,g,b=c.R*255,c.G*255,c.B*255
-if b>120 and r>180 then return false end
-if math.abs(r-g)<22 and math.abs(g-b)<22 and r>95 and r<215 then return true end
-if g>r+35 and g>b+20 then return true end
-if b>r+35 and g>r+10 then return true end
-if r>g+55 and r>b+55 and g<115 and b<95 then return true end
-return false
-end
-local function isLow(o)
-local t=o.Text:gsub("^%s*(.-)%s*$","%1")
-if BAN[t]or badCol(o.TextColor3)then return true end
-local p=o.Parent
-return p and p:IsA("GuiObject")and p.BackgroundTransparency<0.5 and badCol(p.BackgroundColor3)
-end
-local function isChroma(card,lbl)
-local g=lbl:FindFirstChildOfClass("UIGradient")or(lbl.Parent and lbl.Parent:FindFirstChildOfClass("UIGradient"))or card:FindFirstChildOfClass("UIGradient")
-if g and #g.Color.Keypoints>=3 then return true end
-for _,c in ipairs(card:GetChildren())do local cg=c:FindFirstChildOfClass("UIGradient")if cg and #cg.Color.Keypoints>=3 then return true end end
-return false
-end
-local function mkSR(p,y,lt,val)
-local lb=Instance.new("TextLabel",p)lb.Size=UDim2.new(0,18,0,26)lb.Position=UDim2.new(1,-49,0,y+1)lb.BackgroundTransparency=1 lb.Font=Enum.Font.FredokaOne lb.TextScaled=true lb.Text=lt lb.TextColor3=Color3.new(1,1,1)lb.ZIndex=11
-Instance.new("UIStroke",lb).Thickness=1.8
-local f=Instance.new("Frame",p)f.Name=lt.."F"f.Size=UDim2.new(0,28,0,28)f.Position=UDim2.new(1,-29,0,y)f.BackgroundTransparency=1 f.ZIndex=11
-Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)
-local st=Instance.new("UIStroke",f)st.Color=Color3.new(1,1,1)st.Thickness=1.8
-local c=Instance.new("TextLabel",f)c.Name="Tx"c.Size=UDim2.new(1,-2,1,-2)c.Position=UDim2.new(0,1,0,1)c.BackgroundTransparency=1 c.Font=Enum.Font.FredokaOne c.TextScaled=true c.Text=tostring(val)c.TextColor3=Color3.new(1,1,1)c.ZIndex=12
-local ts=Instance.new("UIStroke",c)ts.Color=Color3.fromRGB(15,15,25)ts.Thickness=2
-end local busy=false
-local function upd()
-if busy or _G.RunId~=myRun then return end
-busy=true
-pcall(function()
-local act,myS,thS,myP,thP,vTags,vTr=false,0,0,false,false,{},{}
-for _,g in ipairs(G:GetChildren())do
-if g:IsA("ScreenGui")and g.Enabled and g.Name~="MM2ValUI"and g.Name~="Chat"and g.Name~="BubbleChat"and g.Name~="Freecam"and g.Name~="TopBar"then
-local isTr=g.Name:find("Trade")~=nil
-if isTr then for _,f in ipairs(g:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end
-for _,o in ipairs(g:GetDescendants())do
-if o:IsA("TextLabel")and o.Visible and o.Parent and o.Name~="ValTag"and o.Name~="TrTag"then
-local t=o.Text:gsub("^%s*(.-)%s*$","%1")
-local base=RU[t]or t
-if(_G.V[base]or _G.V["Chroma "..base])and vis(o)and not isLow(o)then
-local offer=nil
-if isTr then local pr=o.Parent while pr and pr~=g do if pr.Name=="YourOffer"or pr.Name=="TheirOffer"then offer=pr.Name break end pr=pr.Parent end end local inOffer=(offer~=nil)
-local card=o.Parent
-while card and card~=g do
-if card:IsA("GuiObject")and card.AbsoluteSize.X>=52 and card.AbsoluteSize.Y>=52 and card.AbsoluteSize.X<=450 and card.AbsoluteSize.Y<=450 then break end
-card=card.Parent
-end
-if inOffer and card and card.Parent and card.Parent:IsA("GuiObject")and card.Parent.AbsoluteSize.Y>card.AbsoluteSize.Y and card.Parent.AbsoluteSize.Y<=450 then card=card.Parent end
-if card and card~=g and not vTags[card]then
-vTags[card]=true
-local ch=isChroma(card,o)
-local d=(ch and _G.V["Chroma "..base])or _G.V[base]
-if t=="Laser"and not ch and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1,2,S}end
-if d then
-local q=qty(card)
-local l=card:FindFirstChild("ValTag")or Instance.new("TextLabel",card)
-l.Name="ValTag"l.ZIndex=10 l.BackgroundTransparency=1 l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextXAlignment=Enum.TextXAlignment.Left l.TextColor3=Color3.new(1,1,1)
-l.Size=UDim2.new(0.7,0,0,inOffer and 22 or 30)l.Position=UDim2.new(0,6,0,inOffer and 34 or 4)
-if not l:FindFirstChild("UIStroke")then local st=Instance.new("UIStroke",l)st.Color=Color3.fromRGB(15,15,25)st.Thickness=2.2 end
-local v=d[1]
-l.Text=type(v)=="number"and fmt(v*q)or tostring(v)
-if inOffer then
-vTr[card]=true
-local sr=card:FindFirstChild("SRBox")
-if not sr then
-sr=Instance.new("Frame",card)sr.Name="SRBox"sr.Size=UDim2.new(0,52,0,58)sr.BackgroundTransparency=1 sr.ZIndex=11
-mkSR(sr,0,"S",d[2]or 1)mkSR(sr,30,"R",d[3]or 1)
-end
-sr.Position=UDim2.new(1,-55,1,-99)
-sr.SF.Tx.Text=tostring(d[2]or 1)sr.RF.Tx.Text=tostring(d[3]or 1)
-local vs=card:FindFirstChild("ValStroke")or Instance.new("Frame",card)
-vs.Name="ValStroke"vs.Size=UDim2.new(1,0,1,-30)vs.Position=UDim2.new(0,0,0,30)vs.BackgroundTransparency=1 vs.ZIndex=9
-if not vs:FindFirstChild("UIStroke")then local st2=Instance.new("UIStroke",vs)st2.Color=Color3.new(1,1,1)st2.Thickness=2 end
-local tr=card:FindFirstChild("TrTag")or Instance.new("Frame",card)
-if not tr:FindFirstChild("Tx")then
-tr.Name="TrTag"tr.Size=UDim2.new(1,-10,0,16)tr.Position=UDim2.new(0,5,1,-38)tr.BackgroundColor3=Color3.fromRGB(32,36,48)tr.BackgroundTransparency=0.14 tr.ZIndex=10
-Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)local ts=Instance.new("UIStroke",tr)ts.Color=Color3.fromRGB(220,225,245)ts.Thickness=1.3
-local ic=Instance.new("TextLabel",tr)ic.Name="Ic"ic.Size=UDim2.new(0,14,0,14)ic.Position=UDim2.new(0,5,0.5,-7)ic.BackgroundTransparency=1 ic.Font=Enum.Font.GothamBlack ic.TextScaled=true ic.TextColor3=Color3.new(1,1,1)ic.ZIndex=11
-Instance.new("UIStroke",ic).Thickness=1.4
-local tx=Instance.new("TextLabel",tr)tx.Name="Tx"tx.BackgroundTransparency=1 tx.Font=Enum.Font.FredokaOne tx.TextScaled=true tx.TextColor3=Color3.new(1,1,1)tx.ZIndex=11
-end
-local st=d[4]or S tr.Tx.Text=st
-if st==S then tr.Ic.Visible=false tr.Tx.Size=UDim2.new(1,-8,1,-2)tr.Tx.Position=UDim2.new(0,4,0,1)
-else tr.Ic.Visible=true tr.Ic.Text=st==R and"▼"or"▲"tr.Tx.Size=UDim2.new(1,-22,1,-2)tr.Tx.Position=UDim2.new(0,18,0,1)end
-if type(v)=="number"then if offer=="YourOffer"then myS+=v*q else thS+=v*q end else if offer=="YourOffer"then myP=true else thP=true end end
-end end end end end end end end
-for _,v in ipairs(G:GetDescendants())do
-if v.Name=="ValTag"and not vTags[v.Parent]then v:Destroy()end
-if(v.Name=="TrTag"or v.Name=="ValStroke"or v.Name=="SRBox")and not vTr[v.Parent]then v:Destroy()end
-end
-bar.Visible=act
-if act then
-myL.Text=myP and"Priceless"or fmt(myS)
-thL.Text=thP and"Priceless"or fmt(thS)
-local df=thS-myS
-if myP or thP then stL.Text="★ PRICELESS ★"dfL.Text=""stL.TextColor3=Color3.fromRGB(255,225,75)bs.Color=Color3.fromRGB(255,215,65)bGr.Color=ColorSequence.new(Color3.fromRGB(65,50,15),Color3.fromRGB(35,25,10))
-elseif df>0 then stL.Text=df>=300 and"🔥 BIG WIN 🔥"or"✨ SMALL WIN ✨"dfL.Text="+"..fmt(df)stL.TextColor3=Color3.fromRGB(90,255,125)bs.Color=Color3.fromRGB(75,245,115)bGr.Color=ColorSequence.new(Color3.fromRGB(20,65,38),Color3.fromRGB(12,35,22))
-elseif df<0 then stL.Text=df<=-300 and"💀 BIG LOSE 💀"or"⚠ SMALL LOSE ⚠"dfL.Text="-"..fmt(math.abs(df))stL.TextColor3=Color3.fromRGB(255,95,115)bs.Color=Color3.fromRGB(245,75,95)bGr.Color=ColorSequence.new(Color3.fromRGB(70,22,32),Color3.fromRGB(38,12,18))
-else stL.Text="⚖ FAIR TRADE ⚖"dfL.Text="0"stL.TextColor3=Color3.fromRGB(130,210,255)bs.Color=Color3.fromRGB(105,185,255)bGr.Color=ColorSequence.new(Color3.fromRGB(25,42,75),Color3.fromRGB(15,24,45))end
-dfL.TextColor3=stL.TextColor3
-end
-end)
-busy=false
-end
-task.spawn(function()while _G.RunId==myRun and task.wait(0.35)do upd()end end)
+local BAN={["Цветок"]=1,["Закат"]=1}
+local function badCol(c)local r,g,b=c.R*255,c.G*255,c.B*255 return not(b>120 and r>180)and((math.abs(r-g)<22 and math.abs(g-b)<22 and r>95 and r<215)or(g>r+35 and g>b+20)or(b>r+35 and g>r+10)or(r>g+55 and r>b+55 and g<115 and b<95))end
+local function isLow(o)local t=o.Text:gsub("^%s*(.-)%s*$","%1")if BAN[t]or badCol(o.TextColor3)then return true end local p=o.Parent return p and p:IsA("GuiObject")and p.BackgroundTransparency<0.5 and badCol(p.BackgroundColor3)end
+local function isChroma(c,l)local g=l:FindFirstChildOfClass("UIGradient")or(l.Parent and l.Parent:FindFirstChildOfClass("UIGradient"))or c:FindFirstChildOfClass("UIGradient")if g and #g.Color.Keypoints>=3 then return true end for _,x in ipairs(c:GetChildren())do local cg=x:FindFirstChildOfClass("UIGradient")if cg and #cg.Color.Keypoints>=3 then return true end end end
+local function mkSR(p,y,lt,v)local lb=Instance.new("TextLabel",p)lb.Size=UDim2.new(0,18,0,26)lb.Position=UDim2.new(1,-49,0,y+1)lb.BackgroundTransparency=1 lb.Font=Enum.Font.FredokaOne lb.TextScaled=true lb.Text=lt lb.TextColor3=Color3.new(1,1,1)lb.ZIndex=11 Instance.new("UIStroke",lb).Thickness=1.8 local f=Instance.new("Frame",p)f.Name=lt.."F"f.Size=UDim2.new(0,28,0,28)f.Position=UDim2.new(1,-29,0,y)f.BackgroundTransparency=1 f.ZIndex=11 Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)local st=Instance.new("UIStroke",f)st.Color=Color3.new(1,1,1)st.Thickness=1.8 local c=Instance.new("TextLabel",f)c.Name="Tx"c.Size=UDim2.new(1,-2,1,-2)c.Position=UDim2.new(0,1,0,1)c.BackgroundTransparency=1 c.Font=Enum.Font.FredokaOne c.TextScaled=true c.Text=tostring(v)c.TextColor3=Color3.new(1,1,1)c.ZIndex=12 local ts=Instance.new("UIStroke",c)ts.Color=Color3.fromRGB(15,15,25)ts.Thickness=2 end
+local cards,qBar,trGui={},false,nil
+local function clrCard(c)cards[c]=nil if c then for _,n in ipairs({"ValTag","TrTag","ValStroke","SRBox"})do local x=c:FindFirstChild(n)if x then x:Destroy()end end end end
+local function updBar()if _G.RunId~=myRun then return end local act,myS,thS,myP,thP=false,0,0,false,false if trGui and trGui.Parent and trGui.Enabled then for _,f in ipairs(trGui:GetDescendants())do if(f.Name=="YourOffer"or f.Name=="TheirOffer")and vis(f)then act=true break end end end for c,inf in pairs(cards)do local o=inf.lbl if not c.Parent or not o.Parent or not vis(o)or isLow(o)then clrCard(c)elseif inf.offer then local v=inf.val if type(v)=="number"then if inf.offer=="YourOffer"then myS+=v*inf.q else thS+=v*inf.q end else if inf.offer=="YourOffer"then myP=true else thP=true end end end end bar.Visible=act if act then myL.Text=myP and"Priceless"or fmt(myS)thL.Text=thP and"Priceless"or fmt(thS)local df=thS-myS if myP or thP then stL.Text="★ PRICELESS ★"dfL.Text=""stL.TextColor3=Color3.fromRGB(255,225,75)bs.Color=Color3.fromRGB(255,215,65)bGr.Color=ColorSequence.new(Color3.fromRGB(65,50,15),Color3.fromRGB(35,25,10))elseif df>0 then stL.Text=df>=300 and"🔥 BIG WIN 🔥"or"✨ SMALL WIN ✨"dfL.Text="+"..fmt(df)stL.TextColor3=Color3.fromRGB(90,255,125)bs.Color=Color3.fromRGB(75,245,115)bGr.Color=ColorSequence.new(Color3.fromRGB(20,65,38),Color3.fromRGB(12,35,22)) elseif df<0 then stL.Text=df<=-300 and"💀 BIG LOSE 💀"or"⚠ SMALL LOSE ⚠"dfL.Text="-"..fmt(math.abs(df))stL.TextColor3=Color3.fromRGB(255,95,115)bs.Color=Color3.fromRGB(245,75,95)bGr.Color=ColorSequence.new(Color3.fromRGB(70,22,32),Color3.fromRGB(38,12,18))else stL.Text="⚖ FAIR TRADE ⚖"dfL.Text="0"stL.TextColor3=Color3.fromRGB(130,210,255)bs.Color=Color3.fromRGB(105,185,255)bGr.Color=ColorSequence.new(Color3.fromRGB(25,42,75),Color3.fromRGB(15,24,45))end dfL.TextColor3=stL.TextColor3 end end
+local function reqBar()if not qBar then qBar=true task.defer(function()qBar=false pcall(updBar)end)end end
+local function getCard(o,g)local offer,pr=nil,o.Parent if g.Name:find("Trade")then while pr and pr~=g do if pr.Name=="YourOffer"or pr.Name=="TheirOffer"then offer=pr.Name break end pr=pr.Parent end end local c=o.Parent while c and c~=g do if c:IsA("GuiObject")and c.AbsoluteSize.X>=52 and c.AbsoluteSize.Y>=52 and c.AbsoluteSize.X<=450 and c.AbsoluteSize.Y<=450 then break end c=c.Parent end if offer and c and c.Parent and c.Parent:IsA("GuiObject")and c.Parent.AbsoluteSize.Y>c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y<=450 then c=c.Parent end return(c and c~=g)and c or nil,offer end
+local function chkLbl(o,g)if _G.RunId~=myRun or not o.Parent or o.Name=="ValTag"or o.Name=="TrTag"or o.Name=="Tx"or o.Name=="Ic"then return end local c,offer=getCard(o,g)if not c then return end if o.Text:gsub("%s+",""):match("^[xX×]%d+$")then if cards[c]then chkLbl(cards[c].lbl,g)end return end local t=o.Text:gsub("^%s*(.-)%s*$","%1")local base=RU[t]or t if not(_G.V[base]or _G.V["Chroma "..base])or not vis(o)or isLow(o)then if cards[c]and cards[c].lbl==o then clrCard(c)reqBar()end return end local ch=isChroma(c,o)local d=(ch and _G.V["Chroma "..base])or _G.V[base]if t=="Laser"and not ch and o.TextColor3.R>0.75 and o.TextColor3.G>0.65 and o.TextColor3.B<0.4 then d={8,1,2,S}end if not d then return end local q,v=qty(c),d[1]cards[c]={lbl=o,offer=offer,val=v,q=q}local l=c:FindFirstChild("ValTag")or Instance.new("TextLabel",c)l.Name="ValTag"l.ZIndex=10 l.BackgroundTransparency=1 l.Font=Enum.Font.FredokaOne l.TextScaled=true l.TextXAlignment=Enum.TextXAlignment.Left l.TextColor3=Color3.new(1,1,1)l.Size=UDim2.new(0.7,0,0,offer and 22 or 30)l.Position=UDim2.new(0,6,0,offer and 34 or 4)if not l:FindFirstChild("UIStroke")then local st=Instance.new("UIStroke",l)st.Color=Color3.fromRGB(15,15,25)st.Thickness=2.2 end l.Text=type(v)=="number"and fmt(v*q)or tostring(v)if offer then local sr=c:FindFirstChild("SRBox")if not sr then sr=Instance.new("Frame",c)sr.Name="SRBox"sr.Size=UDim2.new(0,52,0,58)sr.BackgroundTransparency=1 sr.ZIndex=11 mkSR(sr,0,"S",d[2]or 1)mkSR(sr,30,"R",d[3]or 1)end sr.Position=UDim2.new(1,-55,1,-99)sr.SF.Tx.Text=tostring(d[2]or 1)sr.RF.Tx.Text=tostring(d[3]or 1)local vs=c:FindFirstChild("ValStroke")or Instance.new("Frame",c)vs.Name="ValStroke"vs.Size=UDim2.new(1,0,1,-30)vs.Position=UDim2.new(0,0,0,30)vs.BackgroundTransparency=1 vs.ZIndex=9 if not vs:FindFirstChild("UIStroke")then local st2=Instance.new("UIStroke",vs)st2.Color=Color3.new(1,1,1)st2.Thickness=2 end local tr=c:FindFirstChild("TrTag")or Instance.new("Frame",c)if not tr:FindFirstChild("Tx")then tr.Name="TrTag"tr.Size=UDim2.new(1,-10,0,16)tr.Position=UDim2.new(0,5,1,-38)tr.BackgroundColor3=Color3.fromRGB(32,36,48)tr.BackgroundTransparency=0.14 tr.ZIndex=10 Instance.new("UICorner",tr).CornerRadius=UDim.new(1,0)local ts=Instance.new("UIStroke",tr)ts.Color=Color3.fromRGB(220,225,245)ts.Thickness=1.3 local ic=Instance.new("TextLabel",tr)ic.Name="Ic"ic.Size=UDim2.new(0,14,0,14)ic.Position=UDim2.new(0,5,0.5,-7)ic.BackgroundTransparency=1 ic.Font=Enum.Font.GothamBlack ic.TextScaled=true ic.TextColor3=Color3.new(1,1,1)ic.ZIndex=11 Instance.new("UIStroke",ic).Thickness=1.4 local tx=Instance.new("TextLabel",tr)tx.Name="Tx"tx.BackgroundTransparency=1 tx.Font=Enum.Font.FredokaOne tx.TextScaled=true tx.TextColor3=Color3.new(1,1,1)tx.ZIndex=11 end local st=d[4]or S tr.Tx.Text=st if st==S then tr.Ic.Visible=false tr.Tx.Size=UDim2.new(1,-8,1,-2)tr.Tx.Position=UDim2.new(0,4,0,1)else tr.Ic.Visible=true tr.Ic.Text=st==R and"▼"or"▲"tr.Tx.Size=UDim2.new(1,-22,1,-2)tr.Tx.Position=UDim2.new(0,18,0,1)end end reqBar()end local IGN={MM2ValUI=1,Chat=1,BubbleChat=1,Freecam=1,TopBar=1}
+local function reScan(g)if _G.RunId==myRun then for _,d in ipairs(g:GetDescendants())do if d:IsA("TextLabel")then chkLbl(d,g)end end end end
+local function bind(d,g)if d:IsA("TextLabel")then addC(d:GetPropertyChangedSignal("Text"),function()chkLbl(d,g)end)addC(d:GetPropertyChangedSignal("Visible"),function()chkLbl(d,g)reqBar()end)chkLbl(d,g)elseif d:IsA("GuiObject")then addC(d:GetPropertyChangedSignal("Visible"),function()if d.Visible then reScan(g)reqBar()end end)elseif d:IsA("UIGradient")then task.defer(function()local c=getCard(d,g)if c and cards[c]then chkLbl(cards[c].lbl,g)end end)end end
+local function hookGui(g)if not g:IsA("ScreenGui")or IGN[g.Name]then return end if g.Name:find("Trade")then trGui=g end addC(g:GetPropertyChangedSignal("Enabled"),function()if g.Enabled then reScan(g)end reqBar()end)for _,d in ipairs(g:GetDescendants())do bind(d,g)end addC(g.DescendantAdded,function(d)if _G.RunId==myRun then bind(d,g)end end)end
+for _,g in ipairs(G:GetChildren())do hookGui(g)end addC(G.ChildAdded,function(g)if _G.RunId==myRun then hookGui(g)end end)reqBar()
