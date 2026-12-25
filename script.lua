@@ -6,9 +6,7 @@ gui.Name = "TradeWinSplash"
 gui.IgnoreGuiInset = true
 gui.DisplayOrder = 999
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-if not pcall(function() gui.Parent = game:GetService("CoreGui") end) then
-	gui.Parent = PG
-end
+if not pcall(function() gui.Parent = game:GetService("CoreGui") end) then gui.Parent = PG end
 
 local pick = Instance.new("Frame", gui)
 pick.Size = UDim2.new(1, 0, 1, 0)
@@ -79,7 +77,8 @@ local function makeCard(name, xPos, c1, c2, brd, tagTxt)
 	tag.Font = Enum.Font.GothamBlack
 	tag.TextSize = 11
 	tag.TextColor3 = Color3.new(1, 1, 1)
-	Instance.new("UICorner", tag).CornerRadius = UDim.new(1, 0) local lbl = Instance.new("TextLabel", b)
+	Instance.new("UICorner", tag).CornerRadius = UDim.new(1, 0)
+	local lbl = Instance.new("TextLabel", b)
 	lbl.Size = UDim2.new(1, 0, 0, 46)
 	lbl.Position = UDim2.new(0, 0, 1, -56)
 	lbl.BackgroundTransparency = 1
@@ -92,9 +91,7 @@ local function makeCard(name, xPos, c1, c2, brd, tagTxt)
 	lSt.Thickness = 2.5
 	b.MouseButton1Click:Connect(function() sel = name end)
 	return b
-end
-
-local cTab = makeCard("Tablet", -228, Color3.fromRGB(35, 185, 95), Color3.fromRGB(12, 85, 45), Color3.fromRGB(120, 255, 165), "WIDE SCREEN")
+end local cTab = makeCard("Tablet", -228, Color3.fromRGB(35, 185, 95), Color3.fromRGB(12, 85, 45), Color3.fromRGB(120, 255, 165), "WIDE SCREEN")
 local cPhn = makeCard("Phone", 13, Color3.fromRGB(35, 145, 235), Color3.fromRGB(12, 65, 125), Color3.fromRGB(120, 210, 255), "COMPACT UI")
 
 local iTab = Instance.new("Frame", cTab)
@@ -144,7 +141,9 @@ pNotch.AnchorPoint = Vector2.new(0.5, 0)
 pNotch.Size = UDim2.new(0.42, 0, 0, 6)
 pNotch.Position = UDim2.new(0.5, 0, 0.03, 0)
 pNotch.BackgroundColor3 = Color3.fromRGB(20, 24, 28)
-Instance.new("UICorner", pNotch).CornerRadius = UDim.new(1, 0) TS:Create(iTab, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Position = UDim2.new(0.5, 0, 0.45, 0)}):Play()
+Instance.new("UICorner", pNotch).CornerRadius = UDim.new(1, 0)
+
+TS:Create(iTab, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Position = UDim2.new(0.5, 0, 0.45, 0)}):Play()
 TS:Create(iPhn, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Position = UDim2.new(0.5, 0, 0.45, 0)}):Play()
 
 repeat task.wait(0.05) until sel
@@ -176,9 +175,7 @@ for i = 1, 7 do
 	orb.BorderSizePixel = 0
 	Instance.new("UICorner", orb).CornerRadius = UDim.new(1, 0)
 	TS:Create(orb, TweenInfo.new(2 + i * 0.3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Position = UDim2.new(math.random(10, 85)/100, 0, math.random(10, 80)/100, 0), BackgroundTransparency = 0.9}):Play()
-end
-
-local corner = Instance.new("TextLabel", bg)
+end local corner = Instance.new("TextLabel", bg)
 corner.Size = UDim2.new(0, 240, 0, 42)
 corner.Position = UDim2.new(0, 22, 1, -56)
 corner.BackgroundTransparency = 1
@@ -203,7 +200,9 @@ title.TextColor3 = Color3.new(1, 1, 1)
 local st1 = Instance.new("UIStroke", title)
 st1.Color = c2
 st1.Thickness = 6
-st1.LineJoinMode = Enum.LineJoinMode.Miter local tab = Instance.new("Frame", bg)
+st1.LineJoinMode = Enum.LineJoinMode.Miter
+
+local tab = Instance.new("Frame", bg)
 tab.AnchorPoint = Vector2.new(0.5, 0.5)
 tab.Size = UDim2.new(0, 120, 0, 76)
 tab.Position = UDim2.new(0.5, -310, 0.5, 0)
@@ -223,7 +222,6 @@ b1.Position = UDim2.new(0.16, 0, 0, -6)
 b1.BackgroundColor3 = Color3.new(1, 1, 1)
 b1.BorderSizePixel = 0
 Instance.new("UICorner", b1).CornerRadius = UDim.new(1, 0)
-
 local b2 = b1:Clone()
 b2.Position = UDim2.new(0.31, 0, 0, -6)
 b2.Parent = tab
@@ -287,7 +285,9 @@ dt.BackgroundTransparency = 1
 dt.Text = devSub
 dt.Font = Enum.Font.GothamBlack
 dt.TextScaled = true
-dt.TextColor3 = Color3.new(1, 1, 1) local skip = false
+dt.TextColor3 = Color3.new(1, 1, 1)
+
+local skip = false
 local xBtn = Instance.new("TextButton", gui)
 xBtn.Size = UDim2.new(0, 42, 0, 42)
 xBtn.Position = UDim2.new(1, -56, 0, 14)
@@ -301,10 +301,7 @@ Instance.new("UICorner", xBtn).CornerRadius = UDim.new(0, 10)
 local xSt = Instance.new("UIStroke", xBtn)
 xSt.Color = Color3.new(1, 1, 1)
 xSt.Thickness = 2
-xBtn.MouseButton1Click:Connect(function()
-	skip = true
-	if gui and gui.Parent then gui:Destroy() end
-end)
+xBtn.MouseButton1Click:Connect(function() skip = true if gui and gui.Parent then gui:Destroy() end end)
 
 local trail = true
 task.spawn(function()
@@ -323,19 +320,9 @@ task.spawn(function()
 	end
 end)
 
-local function waitS(t)
-	local e = 0
-	while e < t and not skip do e += task.wait(0.05) end
-end
-
-if not skip then
-	TS:Create(tab, TweenInfo.new(1.4, Enum.EasingStyle.Sine), {Position = UDim2.new(0.5, 160, 0.5, 0), Rotation = 360}):Play()
-	waitS(1.4)
-end
-if not skip then
-	TS:Create(tab, TweenInfo.new(0.6, Enum.EasingStyle.Quad), {Position = UDim2.new(0.5, 250, 0.5, -80), Rotation = 460}):Play()
-	waitS(0.6)
-end
+local function waitS(t) local e = 0 while e < t and not skip do e += task.wait(0.05) end end
+if not skip then TS:Create(tab, TweenInfo.new(1.4, Enum.EasingStyle.Sine), {Position = UDim2.new(0.5, 160, 0.5, 0), Rotation = 360}):Play() waitS(1.4) end
+if not skip then TS:Create(tab, TweenInfo.new(0.6, Enum.EasingStyle.Quad), {Position = UDim2.new(0.5, 250, 0.5, -80), Rotation = 460}):Play() waitS(0.6) end
 trail = false
 if not skip then
 	TS:Create(title, TweenInfo.new(0.4), {TextTransparency = 1}):Play()
@@ -343,10 +330,7 @@ if not skip then
 	TS:Create(tab, TweenInfo.new(1.1, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.new(1, 0, 1, 0), Rotation = 720}):Play()
 	waitS(1.1)
 end
-if not skip then
-	TS:Create(mm2, TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), {Size = UDim2.new(0.92, 0, 0.64, 0), Position = UDim2.new(0.04, 0, 0.13, 0)}):Play()
-	waitS(2.0)
-end
+if not skip then TS:Create(mm2, TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), {Size = UDim2.new(0.92, 0, 0.64, 0), Position = UDim2.new(0.04, 0, 0.13, 0)}):Play() waitS(2.0) end
 if not skip and gui and gui.Parent then
 	for _, v in ipairs(gui:GetDescendants()) do
 		if v:IsA("Frame") then TS:Create(v, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
@@ -355,9 +339,7 @@ if not skip and gui and gui.Parent then
 	end
 	waitS(0.55)
 end
-if gui and gui.Parent then gui:Destroy() end
-
-local R, I, S = "RECEDING", "RISING", "STABLE"
+if gui and gui.Parent then gui:Destroy() end local R, I, S = "RECEDING", "RISING", "STABLE"
 _G.V = {
 	["Nik's Scythe"] = {"Priceless", 10, 10, S}, ["Gingerscope"] = {16500, 5, 4, R},
 	["Traveler's Axe"] = {6700, 5, 5, R}, ["Traveler's Gun"] = {4300, 5, 5, R},
@@ -383,13 +365,13 @@ _G.V = {
 	["Snow Dagger"] = {200, 3, 3, S}, ["Treat"] = {200, 3, 3, S},
 	["Sweet"] = {195, 3, 3, S}, ["Bat"] = {165, 3, 2, S},
 	["Borealis"] = {130, 2, 3, S}, ["Candy"] = {130, 2, 2, S},
-	["Embercycle"] = {125, 2, 3, R}, ["Australis"] = {125, 2, 3, S},
-	["Icecream"] = {125, 2, 3, S}, ["Watergun"] = {125, 2, 3, S},
-	["Immortal"] = {120, 2, 3, R}, ["Mortal"] = {120, 2, 3, R},
-	["Pearlshine"] = {80, 1, 3, S}, ["Pearl"] = {75, 1, 3, S},
-	["Beachy"] = {65, 1, 2, S}, ["Heartblade"] = {65, 1, 2, S},
-	["Ornament"] = {65, 1, 2, S}, ["Sands"] = {65, 1, 2, S},
-	["Icebreaker"] = {65, 1, 2, S}
+	["Candies"] = {130, 2, 2, S}, ["Embercycle"] = {125, 2, 3, R},
+	["Australis"] = {125, 2, 3, S}, ["Icecream"] = {125, 2, 3, S},
+	["Watergun"] = {125, 2, 3, S}, ["Immortal"] = {120, 2, 3, R},
+	["Mortal"] = {120, 2, 3, R}, ["Pearlshine"] = {80, 1, 3, S},
+	["Pearl"] = {75, 1, 3, S}, ["Beachy"] = {65, 1, 2, S},
+	["Heartblade"] = {65, 1, 2, S}, ["Ornament"] = {65, 1, 2, S},
+	["Sands"] = {65, 1, 2, S}, ["Icebreaker"] = {65, 1, 2, S}
 }
 local T = {
 	["Batwing"] = {40, 1, 2, S}, ["Red Luger"] = {35, 1, 2, S}, ["Elderwood Scythe"] = {35, 1, 2, S},
@@ -413,7 +395,9 @@ local T = {
 	["Spider"] = {10, 1, 2, S}, ["Tides"] = {10, 1, 2, S}, ["Bioblade"] = {8, 1, 2, S},
 	["Eternal III"] = {8, 1, 2, S}, ["Eternal IV"] = {8, 1, 2, S}, ["Hallow's Blade"] = {8, 1, 2, S},
 	["Hallow's Edge"] = {8, 1, 2, S}, ["Saw"] = {8, 1, 2, S}, ["Blood"] = {8, 1, 2, S},
-	["Ghost"] = {8, 1, 2, S}, ["America"] = {7, 1, 2, S}, ["Boneblade"] = {7, 1, 2, S},
+	["Ghost"] = {8, 1, 2, S}, ["America"] = {7, 1, 2, S}, ["Boneblade"] = {7, 1, 2, S}
+}
+for k, v in pairs(T) do _G.V[k] = v end local T2 = {
 	["Eternal"] = {7, 1, 2, S}, ["Eternal II"] = {7, 1, 2, S}, ["Frostbite"] = {7, 1, 2, S},
 	["Ghostblade"] = {7, 1, 2, S}, ["Ice Dragon"] = {7, 1, 2, S}, ["Ice Shard"] = {7, 1, 2, S},
 	["Prismatic"] = {7, 1, 2, S}, ["Pumpking"] = {7, 1, 2, S}, ["Handsaw"] = {7, 1, 2, S},
@@ -425,7 +409,8 @@ local T = {
 	["Seer"] = {3, 1, 1, S}, ["Splitter"] = {3, 1, 2, S}, ["Orange Seer"] = {2, 1, 1, S},
 	["Yellow Seer"] = {2, 1, 1, S}
 }
-for k, v in pairs(T) do _G.V[k] = v end local C = {
+for k, v in pairs(T2) do _G.V[k] = v end
+local C = {
 	["Chroma Traveler's Gun"] = {135000, 5, 9, R}, ["Chroma Evergun"] = {52000, 5, 8, R},
 	["Chroma Evergreen"] = {43000, 5, 8, I}, ["Chroma Bauble"] = {30000, 5, 7, R},
 	["Chroma Constellation"] = {27500, 5, 7, R}, ["Chroma Vampire's Gun"] = {24000, 5, 7, I},
@@ -498,17 +483,13 @@ cks.Color = Color3.fromRGB(10, 45, 110)
 cks.Thickness = 2
 
 local bar = Instance.new("Frame", ui)
-bar.AnchorPoint = Vector2.new(0.5, 0)
-bar.Size = UDim2.new(0.45, 0, 0.12, 0)
-bar.Position = UDim2.new(0.5, 0, 0.015, 0)
+bar.Size = isTab and UDim2.new(0, 420, 0, 78) or UDim2.new(0, 330, 0, 66)
+bar.Position = isTab and UDim2.new(0.5, -210, 0, 12) or UDim2.new(0.5, -165, 0, 8)
 bar.BackgroundColor3 = Color3.new(1, 1, 1)
 bar.BackgroundTransparency = 0.05
 bar.Visible = false
 bar.Active = true
 bar.Draggable = true
-local sc = Instance.new("UISizeConstraint", bar)
-sc.MinSize = Vector2.new(300, 60)
-sc.MaxSize = Vector2.new(440, 82)
 Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 14)
 local bGr = Instance.new("UIGradient", bar)
 bGr.Rotation = 90
@@ -552,36 +533,51 @@ Instance.new("UIStroke", stL).Thickness = 1.8
 
 local myL = mkBox(0, 0.34, Color3.fromRGB(130, 255, 170), Color3.fromRGB(40, 210, 95))
 local dfL = mkBox(0.34, 0.32)
-local thL = mkBox(0.66, 0.34, Color3.fromRGB(255, 150, 180), Color3.fromRGB(235, 65, 105)) if _G.MM2Conns then
+local thL = mkBox(0.66, 0.34, Color3.fromRGB(255, 150, 180), Color3.fromRGB(235, 65, 105))
+
+local function fmt(n) local s = tostring(n) while true do local k s, k = s:gsub("^(-?%d+)(%d%d%d)", "%1,%2") if k == 0 then break end end return s end
+local function vis(o) while o and o ~= G do if o:IsA("GuiObject") and not o.Visible then return false end o = o.Parent end return true end
+local function qty(s) for _, c in ipairs(s:GetDescendants()) do if c:IsA("TextLabel") and c.Name ~= "ValTag" and c.Name ~= "TrTag" and c.Visible then local n = c.Text:gsub("%s+", ""):match("^[xX×](%d+)$") if n and tonumber(n) > 1 then return tonumber(n) end end end return 1 end if _G.MM2Conns then
 	for _, c in ipairs(_G.MM2Conns) do pcall(function() c:Disconnect() end) end
 end
 _G.MM2Conns = {}
 local function addC(s, f) local c = s:Connect(f) table.insert(_G.MM2Conns, c) return c end
-local function fmt(n) local s = tostring(n) while true do local k s, k = s:gsub("^(-?%d+)(%d%d%d)", "%1,%2") if k == 0 then break end end return s end
-local function vis(o) while o and o ~= G do if o:IsA("GuiObject") and not o.Visible then return false end o = o.Parent end return true end
-local function qty(s) for _, c in ipairs(s:GetDescendants()) do if c:IsA("TextLabel") and c.Name ~= "ValTag" and c.Name ~= "TrTag" and c.Visible then local n = c.Text:gsub("%s+", ""):match("^[xX×](%d+)$") if n and tonumber(n) > 1 then return tonumber(n) end end end return 1 end
+
 local BAN = {["Цветок"] = 1, ["Закат"] = 1}
-local function isChroma(c, l) local g = l:FindFirstChildOfClass("UIGradient") or (l.Parent and l.Parent:FindFirstChildOfClass("UIGradient")) or c:FindFirstChildOfClass("UIGradient") if g and #g.Color.Keypoints >= 3 then return true end for _, x in ipairs(c:GetDescendants()) do if x:IsA("UIGradient") and #x.Color.Keypoints >= 3 then return true end end end
+local function badCol(c)
+	local r, g, b = c.R * 255, c.G * 255, c.B * 255
+	return not (b > 120 and r > 180) and ((math.abs(r - g) < 22 and math.abs(g - b) < 22 and r > 95 and r < 215) or (g > r + 35 and g > b + 20) or (b > r + 35 and g > r + 10) or (r > g + 55 and r > b + 55 and g < 115 and b < 95))
+end
+local function isLow(o)
+	local t = o.Text:gsub("^%s*(.-)%s*$", "%1")
+	if BAN[t] or badCol(o.TextColor3) then return true end
+	local p = o.Parent
+	return p and p:IsA("GuiObject") and p.BackgroundTransparency < 0.5 and badCol(p.BackgroundColor3)
+end
+local function isChroma(c, l)
+	local g = l:FindFirstChildOfClass("UIGradient") or (l.Parent and l.Parent:FindFirstChildOfClass("UIGradient")) or c:FindFirstChildOfClass("UIGradient")
+	if g and #g.Color.Keypoints >= 3 then return true end
+	for _, x in ipairs(c:GetChildren()) do
+		local cg = x:FindFirstChildOfClass("UIGradient")
+		if cg and #cg.Color.Keypoints >= 3 then return true end
+	end
+end
 
 local function mkSR(p, y, lt, v)
 	local lb = Instance.new("TextLabel", p)
-	lb.Size = UDim2.new(0.36, 0, 0.46, 0)
-	lb.Position = UDim2.new(0.04, 0, y, 0)
-	lb.BackgroundTransparency = 1 lb.Font = Enum.Font.FredokaOne lb.TextScaled = true lb.Text = lt lb.TextColor3 = Color3.new(1, 1, 1) lb.ZIndex = 1000
-	Instance.new("UIStroke", lb).Thickness = 1.6
-	local f = Instance.new("Frame", p)
-	f.Name = lt .. "F"
-	f.Size = UDim2.new(0.54, 0, 0.46, 0)
-	f.Position = UDim2.new(0.44, 0, y, 0)
-	f.BackgroundTransparency = 1 f.ZIndex = 1000
+	lb.Size = isTab and UDim2.new(0.36, 0, 0.46, 0) or UDim2.new(0, 18, 0, 26)
+	lb.Position = isTab and UDim2.new(0.04, 0, y, 0) or UDim2.new(1, -49, 0, y + 1)
+	lb.BackgroundTransparency = 1 lb.Font = Enum.Font.FredokaOne lb.TextScaled = true lb.Text = lt lb.TextColor3 = Color3.new(1, 1, 1) lb.ZIndex = 11
+	Instance.new("UIStroke", lb).Thickness = 1.8
+	local f = Instance.new("Frame", p) f.Name = lt .. "F"
+	f.Size = isTab and UDim2.new(0.54, 0, 0.46, 0) or UDim2.new(0, 28, 0, 28)
+	f.Position = isTab and UDim2.new(0.44, 0, y, 0) or UDim2.new(1, -29, 0, y)
+	f.BackgroundTransparency = 1 f.ZIndex = 11
 	Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
-	local st = Instance.new("UIStroke", f) st.Color = Color3.new(1, 1, 1) st.Thickness = 1.6
-	local c = Instance.new("TextLabel", f)
-	c.Name = "Tx" c.Size = UDim2.new(1, -2, 1, -2) c.Position = UDim2.new(0, 1, 0, 1) c.BackgroundTransparency = 1 c.Font = Enum.Font.FredokaOne c.TextScaled = true c.Text = tostring(v) c.TextColor3 = Color3.new(1, 1, 1) c.ZIndex = 1001
-	Instance.new("UIStroke", c).Thickness = 1.8
-end
-
-local cards, qBar, trGui = {}, false, nil
+	local st = Instance.new("UIStroke", f) st.Color = Color3.new(1, 1, 1) st.Thickness = 1.8
+	local c = Instance.new("TextLabel", f) c.Name = "Tx" c.Size = UDim2.new(1, -2, 1, -2) c.Position = UDim2.new(0, 1, 0, 1) c.BackgroundTransparency = 1 c.Font = Enum.Font.FredokaOne c.TextScaled = true c.Text = tostring(v) c.TextColor3 = Color3.new(1, 1, 1) c.ZIndex = 12
+	local ts = Instance.new("UIStroke", c) ts.Color = Color3.fromRGB(15, 15, 25) ts.Thickness = 2
+end local cards, qBar, trGui = {}, false, nil
 local function clrCard(c) cards[c] = nil if c then for _, n in ipairs({"ValTag", "TrTag", "ValStroke", "SRBox"}) do local x = c:FindFirstChild(n) if x then x:Destroy() end end end end
 
 local function updBar()
@@ -592,7 +588,7 @@ local function updBar()
 	end
 	for c, inf in pairs(cards) do
 		local o = inf.lbl
-		if not c.Parent or not o.Parent or not vis(o) or BAN[o.Text:gsub("^%s*(.-)%s*$", "%1")] then clrCard(c)
+		if not c.Parent or not o.Parent or not vis(o) or isLow(o) then clrCard(c)
 		elseif inf.offer then
 			local v = inf.val
 			if type(v) == "number" then if inf.offer == "YourOffer" then myS += v * inf.q else thS += v * inf.q end
@@ -610,84 +606,65 @@ local function updBar()
 		dfL.TextColor3 = stL.TextColor3
 	end
 end
-local function reqBar() if not qBar then qBar = true task.defer(function() qBar = false pcall(updBar) end) end end _G.V["Candies"] = _G.V["Candy"]
+local function reqBar() if not qBar then qBar = true task.defer(function() qBar = false pcall(updBar) end) end end
 
 local function getCard(o, g)
 	local offer, pr = nil, o.Parent
-	while pr and pr ~= g do
-		if pr.Name == "YourOffer" or pr.Name == "TheirOffer" then offer = pr.Name break end
-		pr = pr.Parent
+	if g.Name:find("Trade") then
+		while pr and pr ~= g do if pr.Name == "YourOffer" or pr.Name == "TheirOffer" then offer = pr.Name break end pr = pr.Parent end
 	end
+	local minY = isTab and 85 or 52
+	local maxS = isTab and 700 or 450
 	local c = o.Parent
 	while c and c ~= g do
-		if c:IsA("GuiObject") and c.AbsoluteSize.X >= 42 and c.AbsoluteSize.Y >= 42 and c.AbsoluteSize.X <= 400 and c.AbsoluteSize.Y <= 400 then
-			if c:FindFirstChildWhichIsA("ImageLabel", true) or c:FindFirstChildWhichIsA("ViewportFrame", true) then
-				break
-			end
-		end
+		if c:IsA("GuiObject") and c.AbsoluteSize.X >= 52 and c.AbsoluteSize.Y >= minY and c.AbsoluteSize.X <= maxS and c.AbsoluteSize.Y <= maxS then break end
 		c = c.Parent
 	end
+	if offer and c and c.Parent and c.Parent:IsA("GuiObject") and c.Parent.AbsoluteSize.Y > c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y <= maxS then c = c.Parent end
 	return (c and c ~= g) and c or nil, offer
-end
-
-local function chkLbl(o, g)
+end local function chkLbl(o, g)
 	if _G.RunId ~= myRun or not o.Parent or o.Name == "ValTag" or o.Name == "TrTag" or o.Name == "Tx" or o.Name == "Ic" then return end
 	local c, offer = getCard(o, g)
 	if not c then return end
 	if o.Text:gsub("%s+", ""):match("^[xX×]%d+$") then if cards[c] then chkLbl(cards[c].lbl, g) end return end
 	local t = o.Text:gsub("^%s*(.-)%s*$", "%1")
 	local base = RU[t] or t
-	if not (_G.V[base] or _G.V["Chroma " .. base]) or not vis(o) or BAN[t] then
-		if cards[c] and cards[c].lbl == o then clrCard(c) reqBar() end
-		return
-	end
+	if not (_G.V[base] or _G.V["Chroma " .. base]) or not vis(o) or isLow(o) then if cards[c] and cards[c].lbl == o then clrCard(c) reqBar() end return end
 	local ch = isChroma(c, o)
 	local d = (ch and _G.V["Chroma " .. base]) or _G.V[base]
 	if t == "Laser" and not ch and o.TextColor3.R > 0.75 and o.TextColor3.G > 0.65 and o.TextColor3.B < 0.4 then d = {8, 1, 2, S} end
 	if not d then return end
-	local q, v = qty(c), select(1, unpack(d))
+	local v, sVal, rVal, trVal = unpack(d)
+	local q = qty(c)
 	cards[c] = {lbl = o, offer = offer, val = v, q = q}
 	local l = c:FindFirstChild("ValTag") or Instance.new("TextLabel", c)
-	l.Name = "ValTag" l.ZIndex = 999 l.BackgroundTransparency = 1 l.Font = Enum.Font.FredokaOne l.TextScaled = true l.TextXAlignment = Enum.TextXAlignment.Left
-	l.TextColor3 = Color3.new(1, 1, 1)
-	l.Size = UDim2.new(0.62, 0, 0.17, 0)
-	l.Position = UDim2.new(0.05, 0, offer and 0.22 or 0.04, 0)
-	if not l:FindFirstChild("UIStroke") then
-		local st = Instance.new("UIStroke", l)
-		st.Color = Color3.fromRGB(15, 15, 25)
-		st.Thickness = 2.2
-	end
+	l.Name = "ValTag" l.ZIndex = 10 l.BackgroundTransparency = 1 l.Font = Enum.Font.FredokaOne l.TextScaled = true l.TextXAlignment = Enum.TextXAlignment.Left l.TextColor3 = Color3.new(1, 1, 1)
+	if isTab then l.Size = UDim2.new(0.62, 0, 0.16, 0) l.Position = UDim2.new(0.05, 0, offer and 0.22 or 0.04, 0)
+	else l.Size = UDim2.new(0.7, 0, 0, offer and 22 or 30) l.Position = UDim2.new(0, 6, 0, offer and 34 or 4) end
+	if not l:FindFirstChild("UIStroke") then local st = Instance.new("UIStroke", l) st.Color = Color3.fromRGB(15, 15, 25) st.Thickness = 2.2 end
 	l.Text = type(v) == "number" and fmt(v * q) or tostring(v)
 	if offer then
 		local sr = c:FindFirstChild("SRBox")
-		if not sr then
-			sr = Instance.new("Frame", c)
-			sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = 999
-			mkSR(sr, 0, "S", select(2, unpack(d)) or 1)
-			mkSR(sr, 0.52, "R", select(3, unpack(d)) or 1)
+		if not sr then sr = Instance.new("Frame", c) sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = 11 mkSR(sr, 0, "S", sVal or 1) mkSR(sr, isTab and 0.52 or 30, "R", rVal or 1) end
+		if isTab then sr.Size = UDim2.new(0.36, 0, 0.34, 0) sr.Position = UDim2.new(0.61, 0, 0.22, 0)
+		else sr.Size = UDim2.new(0, 52, 0, 58) sr.Position = UDim2.new(1, -55, 1, -99) end
+		sr.SF.Tx.Text = tostring(sVal or 1) sr.RF.Tx.Text = tostring(rVal or 1)
+		if not isTab then
+			local vs = c:FindFirstChild("ValStroke") or Instance.new("Frame", c) vs.Name = "ValStroke" vs.Size = UDim2.new(1, 0, 1, -30) vs.Position = UDim2.new(0, 0, 0, 30) vs.BackgroundTransparency = 1 vs.ZIndex = 9
+			if not vs:FindFirstChild("UIStroke") then local st2 = Instance.new("UIStroke", vs) st2.Color = Color3.new(1, 1, 1) st2.Thickness = 2 end
 		end
-		sr.Size = UDim2.new(0.36, 0, 0.34, 0)
-		sr.Position = UDim2.new(0.61, 0, 0.22, 0)
-		sr.SF.Tx.Text = tostring(select(2, unpack(d)) or 1)
-		sr.RF.Tx.Text = tostring(select(3, unpack(d)) or 1)
 		local tr = c:FindFirstChild("TrTag") or Instance.new("Frame", c)
 		if not tr:FindFirstChild("Tx") then
-			tr.Name = "TrTag" tr.BackgroundColor3 = Color3.fromRGB(32, 36, 48) tr.BackgroundTransparency = 0.14 tr.ZIndex = 999
-			Instance.new("UICorner", tr).CornerRadius = UDim.new(1, 0)
+			tr.Name = "TrTag" tr.BackgroundColor3 = Color3.fromRGB(32, 36, 48) tr.BackgroundTransparency = 0.14 tr.ZIndex = 10 Instance.new("UICorner", tr).CornerRadius = UDim.new(1, 0)
 			local ts = Instance.new("UIStroke", tr) ts.Color = Color3.fromRGB(220, 225, 245) ts.Thickness = 1.3
-			local ic = Instance.new("TextLabel", tr) ic.Name = "Ic" ic.Size = UDim2.new(0, 14, 0, 14) ic.Position = UDim2.new(0, 5, 0.5, -7) ic.BackgroundTransparency = 1 ic.Font = Enum.Font.GothamBlack ic.TextScaled = true ic.TextColor3 = Color3.new(1, 1, 1) ic.ZIndex = 1000
-			Instance.new("UIStroke", ic).Thickness = 1.4
-			local tx = Instance.new("TextLabel", tr) tx.Name = "Tx" tx.BackgroundTransparency = 1 tx.Font = Enum.Font.FredokaOne tx.TextScaled = true tx.TextColor3 = Color3.new(1, 1, 1) tx.ZIndex = 1000
+			local ic = Instance.new("TextLabel", tr) ic.Name = "Ic" ic.Size = UDim2.new(0, 14, 0, 14) ic.Position = UDim2.new(0, 5, 0.5, -7) ic.BackgroundTransparency = 1 ic.Font = Enum.Font.GothamBlack ic.TextScaled = true ic.TextColor3 = Color3.new(1, 1, 1) ic.ZIndex = 11 Instance.new("UIStroke", ic).Thickness = 1.4
+			local tx = Instance.new("TextLabel", tr) tx.Name = "Tx" tx.BackgroundTransparency = 1 tx.Font = Enum.Font.FredokaOne tx.TextScaled = true tx.TextColor3 = Color3.new(1, 1, 1) tx.ZIndex = 11
 		end
-		tr.Size = UDim2.new(0.9, 0, 0.13, 0)
-		tr.Position = UDim2.new(0.05, 0, 0.63, 0)
-		local trend = select(4, unpack(d)) or S
-		tr.Tx.Text = trend
-		if trend == S then
-			tr.Ic.Visible = false tr.Tx.Size = UDim2.new(1, -8, 1, -2) tr.Tx.Position = UDim2.new(0, 4, 0, 1)
-		else
-			tr.Ic.Visible = true tr.Ic.Text = trend == R and "▼" or "▲" tr.Tx.Size = UDim2.new(1, -22, 1, -2) tr.Tx.Position = UDim2.new(0, 18, 0, 1)
-		end
+		if isTab then tr.Size = UDim2.new(0.9, 0, 0.13, 0) tr.Position = UDim2.new(0.05, 0, 0.63, 0)
+		else tr.Size = UDim2.new(1, -10, 0, 16) tr.Position = UDim2.new(0, 5, 1, -38) end
+		local st = trVal or S tr.Tx.Text = st
+		if st == S then tr.Ic.Visible = false tr.Tx.Size = UDim2.new(1, -8, 1, -2) tr.Tx.Position = UDim2.new(0, 4, 0, 1)
+		else tr.Ic.Visible = true tr.Ic.Text = st == R and "▼" or "▲" tr.Tx.Size = UDim2.new(1, -22, 1, -2) tr.Tx.Position = UDim2.new(0, 18, 0, 1) end
 	end
 	reqBar()
 end
@@ -695,15 +672,25 @@ end
 local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
 local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
 local function bind(d, g)
-	if d:IsA("TextLabel") then
-		addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end)
-		addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end)
-		chkLbl(d, g)
-	elseif d:IsA("GuiObject") then
-		addC(d:GetPropertyChangedSignal("Visible"), function() if d.Visible then reScan(g) reqBar() end end)
-	elseif d:IsA("UIGradient") then
-		task.defer(function() local c = getCard(d, g) if c and cards[c] then chkLbl(cards[c].lbl, g) end end)
-	end
+	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
+	elseif d:IsA("GuiObject") then addC(d:GetPropertyChangedSignal("Visible"), function() if d.Visible then reScan(g) reqBar() end end)
+	elseif d:IsA("UIGradient") then task.defer(function() local c = getCard(d, g) if c and cards[c] then chkLbl(cards[c].lbl, g) end end) end
+end
+local function hookGui(g)
+	if not g:IsA("ScreenGui") or IGN[g.Name] then return end
+	if g.Name:find("Trade") then trGui = g end
+	addC(g:GetPropertyChangedSignal("Enabled"), function() if g.Enabled then reScan(g) end reqBar() end)
+	for _, d in ipairs(g:GetDescendants()) do bind(d, g) end
+	addC(g.DescendantAdded, function(d) if _G.RunId == myRun then bind(d, g) end end)
+end
+for _, g in ipairs(G:GetChildren()) do hookGui(g) end
+addC(G.ChildAdded, function(g) if _G.RunId == myRun then hookGui(g) end end)
+reqBar()local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
+local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
+local function bind(d, g)
+	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
+	elseif d:IsA("GuiObject") then addC(d:GetPropertyChangedSignal("Visible"), function() if d.Visible then reScan(g) reqBar() end end)
+	elseif d:IsA("UIGradient") then task.defer(function() local c = getCard(d, g) if c and cards[c] then chkLbl(cards[c].lbl, g) end end) end
 end
 local function hookGui(g)
 	if not g:IsA("ScreenGui") or IGN[g.Name] then return end
