@@ -887,8 +887,7 @@ local function chkLbl(o, g)
 	if isTab then l.Size = UDim2.new(0.62, 0, 0.16, 0) l.Position = UDim2.new(0.05, 0, offer and 0.22 or 0.04, 0)
 	else l.Size = UDim2.new(0.7, 0, 0, offer and 22 or 30) l.Position = UDim2.new(0, 6, 0, offer and 34 or 4) end
 	if not l:FindFirstChild("UIStroke") then local st = Instance.new("UIStroke", l) st.Color = Color3.fromRGB(15, 15, 25) st.Thickness = 2.2 end
-	l.Text = type(v) == "number" and fmt(v * q) or tostring(v)
-	if offer then
+	l.Text = type(v) == "number" and fmt(v * q) or tostring(v) if offer then
 		local sr = c:FindFirstChild("SRBox")
 		if not sr then sr = Instance.new("Frame", c) sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = isTab and 21 or 11 mkSR(sr, 0, "S", select(2, unpack(d)) or 1) mkSR(sr, isTab and 0.52 or 30, "R", select(3, unpack(d)) or 1) end
 		if isTab then sr.Size = UDim2.new(0.36, 0, 0.34, 0) sr.Position = UDim2.new(0.61, 0, 0.22, 0)
