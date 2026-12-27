@@ -357,7 +357,8 @@ _G.V = {
 	["Spirit"] = {470, 5, 3, S}, ["Rainbow Gun"] = {405, 4, 3, S},
 	["Flora"] = {400, 4, 3, S}, ["Rainbow"] = {400, 4, 3, S},
 	["Xenoknife"] = {400, 4, 3, S}, ["Xenoshot"] = {400, 4, 3, S},
-	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S}, ["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
+	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S},
+	["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
 	["Cookiefire"] = {315, 3, 3, S}, ["Blizzard"] = {250, 3, 3, S},
 	["Snowstorm"] = {250, 3, 3, S}, ["Icepiercer"] = {250, 3, 2, S},
 	["Flowerwood Gun"] = {240, 3, 3, S}, ["Lollipop"] = {240, 3, 3, S},
@@ -374,7 +375,8 @@ _G.V = {
 	["Beachy"] = {65, 1, 2, S}, ["Heartblade"] = {65, 1, 2, S},
 	["Ornament"] = {65, 1, 2, S}, ["Sands"] = {65, 1, 2, S},
 	["Icebreaker"] = {65, 1, 2, S}
-} local T = {
+}
+local T = {
 	["Batwing"] = {40, 1, 2, S}, ["Red Luger"] = {35, 1, 2, S}, ["Elderwood Scythe"] = {35, 1, 2, S},
 	["Swirly Axe"] = {35, 1, 2, S}, ["Darkbringer"] = {32, 1, 2, S}, ["Elderwood Revolver"] = {32, 1, 2, S},
 	["Iceblaster"] = {32, 1, 2, S}, ["Lightbringer"] = {32, 1, 2, S}, ["Phantom"] = {32, 1, 2, S},
