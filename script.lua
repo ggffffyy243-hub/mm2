@@ -482,7 +482,6 @@ local function isChroma(c, l)
 	for _, x in ipairs(c:GetDescendants()) do
 		if x.Name ~= "ValTag" and x.Name ~= "TrTag" and x.Name ~= "SRBox" then
 			if x.Name:lower():find("chroma") and (not x:IsA("GuiObject") or x.Visible) then return true end
-			if x:IsA("UIGradient") then return true end
 		end
 	end
 	return false
@@ -493,7 +492,8 @@ local function isLow(o, ch)
 	if BAN[t] or badCol(o.TextColor3) then return true end
 	local p = o.Parent
 	return p and p:IsA("GuiObject") and p.BackgroundTransparency < 0.5 and badCol(p.BackgroundColor3)
-end local function mkSR(p, y, lt, v)
+end
+local function mkSR(p, y, lt, v)
 	local lb = Instance.new("TextLabel", p)
 	lb.Size = isTab and UDim2.new(0.36, 0, 0.46, 0) or UDim2.new(0, 18, 0, 26)
 	lb.Position = isTab and UDim2.new(0.04, 0, y, 0) or UDim2.new(1, -49, 0, y + 1)
