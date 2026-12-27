@@ -357,7 +357,8 @@ _G.V = {
 	["Spirit"] = {470, 5, 3, S}, ["Rainbow Gun"] = {405, 4, 3, S},
 	["Flora"] = {400, 4, 3, S}, ["Rainbow"] = {400, 4, 3, S},
 	["Xenoknife"] = {400, 4, 3, S}, ["Xenoshot"] = {400, 4, 3, S},
-	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S}, ["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
+	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S},
+	["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
 	["Cookiefire"] = {315, 3, 3, S}, ["Blizzard"] = {250, 3, 3, S},
 	["Snowstorm"] = {250, 3, 3, S}, ["Icepiercer"] = {250, 3, 2, S},
 	["Flowerwood Gun"] = {240, 3, 3, S}, ["Lollipop"] = {240, 3, 3, S},
@@ -374,7 +375,8 @@ _G.V = {
 	["Beachy"] = {65, 1, 2, S}, ["Heartblade"] = {65, 1, 2, S},
 	["Ornament"] = {65, 1, 2, S}, ["Sands"] = {65, 1, 2, S},
 	["Icebreaker"] = {65, 1, 2, S}
-} local T = {
+}
+local T = {
 	["Batwing"] = {40, 1, 2, S}, ["Red Luger"] = {35, 1, 2, S}, ["Elderwood Scythe"] = {35, 1, 2, S},
 	["Swirly Axe"] = {35, 1, 2, S}, ["Darkbringer"] = {32, 1, 2, S}, ["Elderwood Revolver"] = {32, 1, 2, S},
 	["Iceblaster"] = {32, 1, 2, S}, ["Lightbringer"] = {32, 1, 2, S}, ["Phantom"] = {32, 1, 2, S},
@@ -671,22 +673,6 @@ endlocal function chkLbl(o, g)
 end
 
 local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
-local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
-local function bind(d, g)
-	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
-	elseif d:IsA("GuiObject") then addC(d:GetPropertyChangedSignal("Visible"), function() if d.Visible then reScan(g) reqBar() end end)
-	elseif d:IsA("UIGradient") then task.defer(function() local c = getCard(d, g) if c and cards[c] then chkLbl(cards[c].lbl, g) end end) end
-end
-local function hookGui(g)
-	if not g:IsA("ScreenGui") or IGN[g.Name] then return end
-	if g.Name:find("Trade") then trGui = g end
-	addC(g:GetPropertyChangedSignal("Enabled"), function() if g.Enabled then reScan(g) end reqBar() end)
-	for _, d in ipairs(g:GetDescendants()) do bind(d, g) end
-	addC(g.DescendantAdded, function(d) if _G.RunId == myRun then bind(d, g) end end)
-end
-for _, g in ipairs(G:GetChildren()) do hookGui(g) end
-addC(G.ChildAdded, function(g) if _G.RunId == myRun then hookGui(g) end end)
-reqBar() local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
 local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
 local function bind(d, g)
 	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
