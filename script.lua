@@ -339,39 +339,42 @@ if not skip and gui and gui.Parent then
 	end
 	waitS(0.55)
 end
-if gui and gui.Parent then gui:Destroy() end local R, I, S = "RECEDING", "RISING", "STABLE"
+if gui and gui.Parent then gui:Destroy() end local R, I, S, F = "RECEDING", "RISING", "STABLE", "FLUCTUATING"
 _G.V = {
-	["Nik's Scythe"] = {"Priceless", 10, 10, S}, ["Gingerscope"] = {16500, 5, 4, R},
-	["Traveler's Axe"] = {6700, 5, 5, R}, ["Traveler's Gun"] = {4300, 5, 5, R},
-	["Evergun"] = {3400, 5, 4, S}, ["Evergreen"] = {2800, 5, 4, S},
-	["Constellation"] = {2500, 5, 4, S}, ["Celestial"] = {1925, 5, 4, S},
+	["Nik's Scythe"] = {"Priceless", 10, 10, S}, ["Gingerscope"] = {17250, 6, 4, S},
+	["Traveler's Axe"] = {6650, 5, 5, S}, ["Traveler's Gun"] = {4300, 5, 5, S},
+	["Evergun"] = {3600, 5, 4, R}, ["Evergreen"] = {3000, 5, 4, R},
+	["Constellation"] = {2600, 5, 4, S}, ["Celestial"] = {2000, 5, 4, S},
 	["Turkey"] = {1950, 5, 4, S}, ["Alienbeam"] = {1875, 5, 4, S},
-	["Raygun"] = {1850, 5, 3, S}, ["Vampire's Gun"] = {1625, 5, 4, S},
+	["Raygun"] = {1850, 5, 3, S}, ["Vampire's Gun"] = {1475, 5, 4, S},
 	["Darkshot"] = {1450, 5, 4, S}, ["Darksword"] = {1425, 5, 4, S},
 	["Vampire's Axe"] = {1200, 5, 4, S}, ["Blossom"] = {1160, 5, 4, S},
-	["Sakura"] = {1150, 5, 4, S}, ["Snowcannon"] = {900, 5, 3, S},
+	["Sakura"] = {1150, 5, 4, S}, ["Ginger Spray"] = {900, 5, 4, F},
+	["Peppermint Hammer"] = {900, 5, 4, F}, ["Snowcannon"] = {900, 5, 3, S},
 	["Bauble"] = {875, 5, 4, S}, ["Sunrise"] = {800, 5, 4, S},
-	["Sunset"] = {650, 5, 3, S}, ["Emberbow"] = {525, 5, 3, R},
-	["Emberscythe"] = {525, 5, 3, R}, ["Soul"] = {480, 5, 3, S},
+	["Sunset"] = {650, 5, 3, S}, ["Emberbow"] = {600, 5, 3, S},
+	["Emberscythe"] = {600, 5, 3, S}, ["Soul"] = {480, 5, 3, S},
 	["Spirit"] = {470, 5, 3, S}, ["Rainbow Gun"] = {405, 4, 3, S},
 	["Flora"] = {400, 4, 3, S}, ["Rainbow"] = {400, 4, 3, S},
 	["Xenoknife"] = {400, 4, 3, S}, ["Xenoshot"] = {400, 4, 3, S},
 	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S},
 	["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
-	["Blizzard"] = {250, 3, 3, S}, ["Snowstorm"] = {250, 3, 3, S},
-	["Icepiercer"] = {250, 3, 2, S}, ["Flowerwood Gun"] = {240, 3, 3, S},
+	["Cookiefire"] = {315, 3, 3, F}, ["Blizzard"] = {250, 3, 3, S},
+	["Snowstorm"] = {250, 3, 3, S}, ["Icepiercer"] = {250, 3, 2, S},
+	["Flowerwood Gun"] = {240, 3, 3, S}, ["Lollipop"] = {240, 3, 3, F},
 	["Flowerwood"] = {235, 3, 3, S}, ["Ocean"] = {235, 3, 3, S},
 	["Waves"] = {230, 3, 3, S}, ["Corrupt"] = {230, 3, 4, S},
 	["Snow Dagger"] = {200, 3, 3, S}, ["Treat"] = {200, 3, 3, S},
-	["Sweet"] = {195, 3, 3, S}, ["Bat"] = {165, 3, 2, S},
-	["Borealis"] = {130, 2, 3, S}, ["Candy"] = {130, 2, 2, S},
-	["Candies"] = {130, 2, 2, S}, ["Embercycle"] = {125, 2, 3, R},
-	["Australis"] = {125, 2, 3, S}, ["Icecream"] = {125, 2, 3, S},
-	["Watergun"] = {125, 2, 3, S}, ["Immortal"] = {120, 2, 3, R},
-	["Mortal"] = {120, 2, 3, R}, ["Pearlshine"] = {80, 1, 3, S},
-	["Pearl"] = {75, 1, 3, S}, ["Beachy"] = {65, 1, 2, S},
-	["Heartblade"] = {65, 1, 2, S}, ["Ornament"] = {65, 1, 2, S},
-	["Sands"] = {65, 1, 2, S}, ["Icebreaker"] = {65, 1, 2, S}
+	["Sweet"] = {195, 3, 3, S}, ["Glaze"] = {175, 3, 3, F},
+	["Bat"] = {165, 3, 2, S}, ["Borealis"] = {130, 2, 3, S},
+	["Candy"] = {130, 2, 2, S}, ["Candies"] = {130, 2, 2, S},
+	["Embercycle"] = {120, 2, 3, S}, ["Australis"] = {125, 2, 3, S},
+	["Icecream"] = {120, 2, 3, S}, ["Watergun"] = {120, 2, 3, S},
+	["Immortal"] = {120, 2, 3, S}, ["Mortal"] = {120, 2, 3, S},
+	["Pearlshine"] = {80, 1, 3, S}, ["Pearl"] = {75, 1, 3, S},
+	["Beachy"] = {65, 1, 2, S}, ["Heartblade"] = {65, 1, 2, S},
+	["Ornament"] = {65, 1, 2, S}, ["Sands"] = {65, 1, 2, S},
+	["Icebreaker"] = {65, 1, 2, S}
 }
 local T = {
 	["Batwing"] = {40, 1, 2, S}, ["Red Luger"] = {35, 1, 2, S}, ["Elderwood Scythe"] = {35, 1, 2, S},
@@ -622,7 +625,7 @@ local function getCard(o, g)
 	end
 	if offer and c and c.Parent and c.Parent:IsA("GuiObject") and c.Parent.AbsoluteSize.Y > c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y <= maxS then c = c.Parent end
 	return (c and c ~= g) and c or nil, offer
-end local function chkLbl(o, g)
+endlocal function chkLbl(o, g)
 	if _G.RunId ~= myRun or not o.Parent or o.Name == "ValTag" or o.Name == "TrTag" or o.Name == "Tx" or o.Name == "Ic" then return end
 	local c, offer = getCard(o, g)
 	if not c then return end
@@ -685,7 +688,7 @@ local function hookGui(g)
 end
 for _, g in ipairs(G:GetChildren()) do hookGui(g) end
 addC(G.ChildAdded, function(g) if _G.RunId == myRun then hookGui(g) end end)
-reqBar()local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
+reqBar() local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
 local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
 local function bind(d, g)
 	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
