@@ -339,7 +339,7 @@ if not skip and gui and gui.Parent then
 	end
 	waitS(0.55)
 end
-if gui and gui.Parent then gui:Destroy() end local R, I, S, F = "RECEDING", "RISING", "STABLE", "FLUCTUATING"
+if gui and gui.Parent then gui:Destroy() end local R, I, S = "RECEDING", "RISING", "STABLE"
 _G.V = {
 	["Nik's Scythe"] = {"Priceless", 10, 10, S}, ["Gingerscope"] = {17250, 6, 4, S},
 	["Traveler's Axe"] = {6650, 5, 5, S}, ["Traveler's Gun"] = {4300, 5, 5, S},
@@ -349,8 +349,8 @@ _G.V = {
 	["Raygun"] = {1850, 5, 3, S}, ["Vampire's Gun"] = {1475, 5, 4, S},
 	["Darkshot"] = {1450, 5, 4, S}, ["Darksword"] = {1425, 5, 4, S},
 	["Vampire's Axe"] = {1200, 5, 4, S}, ["Blossom"] = {1160, 5, 4, S},
-	["Sakura"] = {1150, 5, 4, S}, ["Ginger Spray"] = {900, 5, 4, F},
-	["Peppermint Hammer"] = {900, 5, 4, F}, ["Snowcannon"] = {900, 5, 3, S},
+	["Sakura"] = {1150, 5, 4, S}, ["Ginger Spray"] = {900, 5, 4, S},
+	["Peppermint Hammer"] = {900, 5, 4, S}, ["Snowcannon"] = {900, 5, 3, S},
 	["Bauble"] = {875, 5, 4, S}, ["Sunrise"] = {800, 5, 4, S},
 	["Sunset"] = {650, 5, 3, S}, ["Emberbow"] = {600, 5, 3, S},
 	["Emberscythe"] = {600, 5, 3, S}, ["Soul"] = {480, 5, 3, S},
@@ -359,13 +359,13 @@ _G.V = {
 	["Xenoknife"] = {400, 4, 3, S}, ["Xenoshot"] = {400, 4, 3, S},
 	["Bloom"] = {395, 4, 3, S}, ["Heartwand"] = {340, 4, 3, S},
 	["Heart Wand"] = {340, 4, 3, S}, ["Harvester"] = {340, 3, 2, S},
-	["Cookiefire"] = {315, 3, 3, F}, ["Blizzard"] = {250, 3, 3, S},
+	["Cookiefire"] = {315, 3, 3, S}, ["Blizzard"] = {250, 3, 3, S},
 	["Snowstorm"] = {250, 3, 3, S}, ["Icepiercer"] = {250, 3, 2, S},
-	["Flowerwood Gun"] = {240, 3, 3, S}, ["Lollipop"] = {240, 3, 3, F},
+	["Flowerwood Gun"] = {240, 3, 3, S}, ["Lollipop"] = {240, 3, 3, S},
 	["Flowerwood"] = {235, 3, 3, S}, ["Ocean"] = {235, 3, 3, S},
 	["Waves"] = {230, 3, 3, S}, ["Corrupt"] = {230, 3, 4, S},
 	["Snow Dagger"] = {200, 3, 3, S}, ["Treat"] = {200, 3, 3, S},
-	["Sweet"] = {195, 3, 3, S}, ["Glaze"] = {175, 3, 3, F},
+	["Sweet"] = {195, 3, 3, S}, ["Glaze"] = {175, 3, 3, S},
 	["Bat"] = {165, 3, 2, S}, ["Borealis"] = {130, 2, 3, S},
 	["Candy"] = {130, 2, 2, S}, ["Candies"] = {130, 2, 2, S},
 	["Embercycle"] = {120, 2, 3, S}, ["Australis"] = {125, 2, 3, S},
