@@ -625,7 +625,7 @@ local function getCard(o, g)
 	end
 	if offer and c and c.Parent and c.Parent:IsA("GuiObject") and c.Parent.AbsoluteSize.Y > c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y <= maxS then c = c.Parent end
 	return (c and c ~= g) and c or nil, offer
-endlocal function chkLbl(o, g)
+end local function chkLbl(o, g)
 	if _G.RunId ~= myRun or not o.Parent or o.Name == "ValTag" or o.Name == "TrTag" or o.Name == "Tx" or o.Name == "Ic" then return end
 	local c, offer = getCard(o, g)
 	if not c then return end
