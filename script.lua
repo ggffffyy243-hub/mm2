@@ -440,9 +440,11 @@ Instance.new("UICorner", ck).CornerRadius = UDim.new(0, 8)
 local cks = Instance.new("UIStroke", ck) cks.Color = Color3.fromRGB(10, 45, 110) cks.Thickness = 2
 
 local bar = Instance.new("Frame", ui)
-bar.Size = isTab and UDim2.new(0, 420, 0, 78) or UDim2.new(0, 330, 0, 66)
-bar.Position = isTab and UDim2.new(0.5, -210, 0, 12) or UDim2.new(0.5, -165, 0, 8)
+bar.AnchorPoint = Vector2.new(0.5, 0)
+bar.Size = UDim2.new(0.42, 0, 0.11, 0)
+bar.Position = UDim2.new(0.5, 0, 0.015, 0)
 bar.BackgroundColor3 = Color3.new(1, 1, 1) bar.BackgroundTransparency = 0.05 bar.Visible = false bar.Active = true bar.Draggable = true
+local bLim = Instance.new("UISizeConstraint", bar) bLim.MinSize = Vector2.new(310, 60) bLim.MaxSize = Vector2.new(440, 82)
 Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 14)
 local bGr = Instance.new("UIGradient", bar) bGr.Rotation = 90
 local bs = Instance.new("UIStroke", bar) bs.Thickness = 2.5 local function mkBox(x, w, c1, c2)
@@ -465,7 +467,14 @@ local dfL = mkBox(0.34, 0.32)
 local thL = mkBox(0.66, 0.34, Color3.fromRGB(255, 150, 180), Color3.fromRGB(235, 65, 105))
 
 local function fmt(n) local s = tostring(n) while true do local k s, k = s:gsub("^(-?%d+)(%d%d%d)", "%1,%2") if k == 0 then break end end return s end
-local function vis(o) while o and o ~= G do if o:IsA("GuiObject") and not o.Visible then return false end o = o.Parent end return true end
+local function vis(o)
+	while o and o ~= G do
+		if o:IsA("GuiObject") and not o.Visible then return false end
+		if o:IsA("ScreenGui") and not o.Enabled then return false end
+		o = o.Parent
+	end
+	return o == G
+end
 local function qty(s) for _, c in ipairs(s:GetDescendants()) do if c:IsA("TextLabel") and c.Name ~= "ValTag" and c.Name ~= "TrTag" and c.Visible then local n = c.Text:gsub("%s+", ""):match("^[xX×](%d+)$") if n and tonumber(n) > 1 then return tonumber(n) end end end return 1 end
 
 if _G.MM2Conns then for _, c in ipairs(_G.MM2Conns) do pcall(function() c:Disconnect() end) end end
@@ -492,21 +501,25 @@ local function isLow(o, ch)
 	if BAN[t] or badCol(o.TextColor3) then return true end
 	local p = o.Parent
 	return p and p:IsA("GuiObject") and p.BackgroundTransparency < 0.5 and badCol(p.BackgroundColor3)
-end
-local function mkSR(p, y, lt, v)
+end local function mkSR(p, y, lt, v)
 	local lb = Instance.new("TextLabel", p)
-	lb.Size = isTab and UDim2.new(0.36, 0, 0.46, 0) or UDim2.new(0, 18, 0, 26)
-	lb.Position = isTab and UDim2.new(0.04, 0, y, 0) or UDim2.new(1, -49, 0, y + 1)
+	lb.Size = isTab and UDim2.new(0.38, 0, 0.44, 0) or UDim2.new(0, 18, 0, 26)
+	lb.Position = isTab and UDim2.new(0, 0, y, 0) or UDim2.new(1, -49, 0, y + 1)
 	lb.BackgroundTransparency = 1 lb.Font = Enum.Font.FredokaOne lb.TextScaled = true lb.Text = lt lb.TextColor3 = Color3.new(1, 1, 1) lb.ZIndex = 11
-	Instance.new("UIStroke", lb).Thickness = 1.8
+	Instance.new("UIStroke", lb).Thickness = isTab and 1.6 or 1.8
 	local f = Instance.new("Frame", p) f.Name = lt .. "F"
-	f.Size = isTab and UDim2.new(0.54, 0, 0.46, 0) or UDim2.new(0, 28, 0, 28)
-	f.Position = isTab and UDim2.new(0.44, 0, y, 0) or UDim2.new(1, -29, 0, y)
+	if isTab then
+		f.AnchorPoint = Vector2.new(1, 0)
+		f.Size = UDim2.new(0.56, 0, 0.46, 0) f.Position = UDim2.new(0.98, 0, y, 0)
+		Instance.new("UIAspectRatioConstraint", f)
+	else
+		f.Size = UDim2.new(0, 28, 0, 28) f.Position = UDim2.new(1, -29, 0, y)
+	end
 	f.BackgroundTransparency = 1 f.ZIndex = 11
 	Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
-	local st = Instance.new("UIStroke", f) st.Color = Color3.new(1, 1, 1) st.Thickness = 1.8
+	local st = Instance.new("UIStroke", f) st.Color = Color3.new(1, 1, 1) st.Thickness = isTab and 1.6 or 1.8
 	local c = Instance.new("TextLabel", f) c.Name = "Tx" c.Size = UDim2.new(1, -2, 1, -2) c.Position = UDim2.new(0, 1, 0, 1) c.BackgroundTransparency = 1 c.Font = Enum.Font.FredokaOne c.TextScaled = true c.Text = tostring(v) c.TextColor3 = Color3.new(1, 1, 1) c.ZIndex = 12
-	local ts = Instance.new("UIStroke", c) ts.Color = Color3.fromRGB(15, 15, 25) ts.Thickness = 2
+	local ts = Instance.new("UIStroke", c) ts.Color = Color3.fromRGB(15, 15, 25) ts.Thickness = isTab and 1.8 or 2
 end
 
 local cards, qBar, trGui = {}, false, nil
@@ -515,17 +528,18 @@ local function clrCard(c) cards[c] = nil if c then for _, n in ipairs({"ValTag",
 local function updBar()
 	if _G.RunId ~= myRun then return end
 	local act, myS, thS, myP, thP = false, 0, 0, false, false
-	if trGui and trGui.Parent and trGui.Enabled then
-		for _, f in ipairs(trGui:GetDescendants()) do if (f.Name == "YourOffer" or f.Name == "TheirOffer") and vis(f) then act = true break end end
-	end
 	for c, inf in pairs(cards) do
 		local o = inf.lbl
 		if not c.Parent or not o.Parent or not vis(o) or isLow(o, inf.ch) then clrCard(c)
 		elseif inf.offer then
+			act = true
 			local v = inf.val
 			if type(v) == "number" then if inf.offer == "YourOffer" then myS += v * inf.q else thS += v * inf.q end
 			else if inf.offer == "YourOffer" then myP = true else thP = true end end
 		end
+	end
+	if not act and trGui and trGui.Parent and trGui.Enabled then
+		for _, f in ipairs(trGui:GetDescendants()) do if (f.Name == "YourOffer" or f.Name == "TheirOffer") and vis(f) then act = true break end end
 	end
 	bar.Visible = act
 	if act then
@@ -538,20 +552,29 @@ local function updBar()
 		dfL.TextColor3 = stL.TextColor3
 	end
 end
-local function reqBar() if not qBar then qBar = true task.defer(function() qBar = false pcall(updBar) end) end end local function getCard(o, g)
+local function reqBar() if not qBar then qBar = true task.defer(function() qBar = false pcall(updBar) end) end end
+task.spawn(function() while _G.RunId == myRun and task.wait(0.4) do if bar.Visible then pcall(updBar) end end end) local function getCard(o, g)
 	local offer, pr = nil, o.Parent
-	if g.Name:find("Trade") then
-		while pr and pr ~= g do if pr.Name == "YourOffer" or pr.Name == "TheirOffer" then offer = pr.Name break end pr = pr.Parent end
+	while pr and pr ~= g do
+		if pr.Name == "YourOffer" or pr.Name == "TheirOffer" then offer = pr.Name break end
+		pr = pr.Parent
 	end
-	local minY = isTab and 85 or 52
+	local minS = isTab and 45 or 52
 	local maxS = isTab and 700 or 450
 	local c = o.Parent
 	while c and c ~= g do
-		if c:IsA("GuiObject") and c.AbsoluteSize.X >= 52 and c.AbsoluteSize.Y >= minY and c.AbsoluteSize.X <= maxS and c.AbsoluteSize.Y <= maxS then break end
+		if c:IsA("GuiObject") and c.AbsoluteSize.X >= minS and c.AbsoluteSize.Y >= minS and c.AbsoluteSize.X <= maxS and c.AbsoluteSize.Y <= maxS then break end
 		c = c.Parent
 	end
 	if offer and c and c.Parent and c.Parent:IsA("GuiObject") and c.Parent.AbsoluteSize.Y > c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y <= maxS then c = c.Parent end
 	return (c and c ~= g) and c or nil, offer
+end
+
+local function hasHdr(c)
+	for _, x in ipairs(c:GetDescendants()) do
+		if x:IsA("TextLabel") and x.Visible and (x.Text:find("OFFER") or x.Text:find("ПРЕДЛОЖ")) then return true end
+	end
+	return false
 end
 
 local function chkLbl(o, g)
@@ -572,38 +595,73 @@ local function chkLbl(o, g)
 	cards[c] = {lbl = o, offer = offer, val = v, q = q, ch = ch}
 	local l = c:FindFirstChild("ValTag") or Instance.new("TextLabel", c)
 	l.Name = "ValTag" l.ZIndex = 10 l.BackgroundTransparency = 1 l.Font = Enum.Font.FredokaOne l.TextScaled = true l.TextXAlignment = Enum.TextXAlignment.Left l.TextColor3 = Color3.new(1, 1, 1)
-	if isTab then l.Size = UDim2.new(0.62, 0, 0.16, 0) l.Position = UDim2.new(0.05, 0, offer and 0.22 or 0.04, 0)
-	else l.Size = UDim2.new(0.7, 0, 0, offer and 22 or 30) l.Position = UDim2.new(0, 6, 0, offer and 34 or 4) end
-	if not l:FindFirstChild("UIStroke") then local st = Instance.new("UIStroke", l) st.Color = Color3.fromRGB(15, 15, 25) st.Thickness = 2.2 end
+	if not l:FindFirstChild("UIStroke") then local st = Instance.new("UIStroke", l) st.Color = Color3.fromRGB(15, 15, 25) st.Thickness = isTab and 2 or 2.2 end
 	l.Text = type(v) == "number" and fmt(v * q) or tostring(v)
-	if offer then
-		local sr = c:FindFirstChild("SRBox")
-		if not sr then sr = Instance.new("Frame", c) sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = 11 mkSR(sr, 0, "S", sVal or 1) mkSR(sr, isTab and 0.52 or 30, "R", rVal or 1) end
-		if isTab then sr.Size = UDim2.new(0.36, 0, 0.34, 0) sr.Position = UDim2.new(0.61, 0, 0.22, 0)
-		else sr.Size = UDim2.new(0, 52, 0, 58) sr.Position = UDim2.new(1, -55, 1, -99) end
-		sr.SF.Tx.Text = tostring(sVal or 1) sr.RF.Tx.Text = tostring(rVal or 1)
-		if not isTab then
+
+	if isTab then
+		local cw, ch_sz = c.AbsoluteSize.X, c.AbsoluteSize.Y
+		local top = (offer and hasHdr(c)) and math.clamp(ch_sz * 0.17, 24, 34) or 0
+		local boxH = math.max(ch_sz - top, 40)
+		local srW = math.clamp(cw * 0.46, 32, 50)
+		local srH = math.clamp(boxH * 0.42, 34, 56)
+		l.Size = offer and UDim2.new(1, -(srW + 8), 0, math.clamp(boxH * 0.2, 15, 24)) or UDim2.new(0.7, 0, 0, 28)
+		l.Position = UDim2.new(0, 4, 0, offer and (top + 4) or 4)
+		if offer then
+			local sr = c:FindFirstChild("SRBox")
+			if not sr then sr = Instance.new("Frame", c) sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = 11 mkSR(sr, 0, "S", sVal or 1) mkSR(sr, 0.52, "R", rVal or 1) end
+			sr.Size = UDim2.new(0, srW, 0, srH) sr.Position = UDim2.new(1, -(srW + 3), 0, top + 4)
+			sr.SF.Tx.Text = tostring(sVal or 1) sr.RF.Tx.Text = tostring(rVal or 1)
+			local vs = c:FindFirstChild("ValStroke") or Instance.new("Frame", c)
+			vs.Name = "ValStroke" vs.Size = UDim2.new(1, 0, 1, -top) vs.Position = UDim2.new(0, 0, 0, top) vs.BackgroundTransparency = 1 vs.ZIndex = 9
+			if not vs:FindFirstChild("UIStroke") then local st2 = Instance.new("UIStroke", vs) st2.Color = Color3.new(1, 1, 1) st2.Thickness = 2 end
+			local tr = c:FindFirstChild("TrTag") or Instance.new("Frame", c)
+			if not tr:FindFirstChild("Tx") then
+				tr.Name = "TrTag" tr.BackgroundColor3 = Color3.fromRGB(32, 36, 48) tr.BackgroundTransparency = 0.14 tr.ZIndex = 10 Instance.new("UICorner", tr).CornerRadius = UDim.new(1, 0)
+				local ts = Instance.new("UIStroke", tr) ts.Color = Color3.fromRGB(220, 225, 245) ts.Thickness = 1.2
+				local ic = Instance.new("TextLabel", tr) ic.Name = "Ic" ic.Size = UDim2.new(0.18, 0, 0.8, 0) ic.Position = UDim2.new(0.05, 0, 0.1, 0) ic.BackgroundTransparency = 1 ic.Font = Enum.Font.GothamBlack ic.TextScaled = true ic.TextColor3 = Color3.new(1, 1, 1) ic.ZIndex = 11 Instance.new("UIStroke", ic).Thickness = 1.3
+				local tx = Instance.new("TextLabel", tr) tx.Name = "Tx" tx.BackgroundTransparency = 1 tx.Font = Enum.Font.FredokaOne tx.TextScaled = true tx.TextColor3 = Color3.new(1, 1, 1) tx.ZIndex = 11
+			end
+			local trH = math.clamp(boxH * 0.13, 13, 17)
+			local nmH = math.clamp(boxH * 0.17, 16, 22)
+			tr.Size = UDim2.new(1, -8, 0, trH) tr.Position = UDim2.new(0, 4, 1, -(nmH + trH + 3))
+			local st = trVal or S tr.Tx.Text = st
+			if st == S then tr.Ic.Visible = false tr.Tx.Size = UDim2.new(0.9, 0, 0.85, 0) tr.Tx.Position = UDim2.new(0.05, 0, 0.07, 0)
+			else tr.Ic.Visible = true tr.Ic.Text = st == R and "▼" or "▲" tr.Tx.Size = UDim2.new(0.7, 0, 0.85, 0) tr.Tx.Position = UDim2.new(0.25, 0, 0.07, 0) end
+		end
+	else
+		l.Size = UDim2.new(0.7, 0, 0, offer and 22 or 30) l.Position = UDim2.new(0, 6, 0, offer and 34 or 4)
+		if offer then
+			local sr = c:FindFirstChild("SRBox")
+			if not sr then sr = Instance.new("Frame", c) sr.Name = "SRBox" sr.BackgroundTransparency = 1 sr.ZIndex = 11 mkSR(sr, 0, "S", sVal or 1) mkSR(sr, 30, "R", rVal or 1) end
+			sr.Size = UDim2.new(0, 52, 0, 58) sr.Position = UDim2.new(1, -55, 1, -99)
+			sr.SF.Tx.Text = tostring(sVal or 1) sr.RF.Tx.Text = tostring(rVal or 1)
 			local vs = c:FindFirstChild("ValStroke") or Instance.new("Frame", c) vs.Name = "ValStroke" vs.Size = UDim2.new(1, 0, 1, -30) vs.Position = UDim2.new(0, 0, 0, 30) vs.BackgroundTransparency = 1 vs.ZIndex = 9
 			if not vs:FindFirstChild("UIStroke") then local st2 = Instance.new("UIStroke", vs) st2.Color = Color3.new(1, 1, 1) st2.Thickness = 2 end
+			local tr = c:FindFirstChild("TrTag") or Instance.new("Frame", c)
+			if not tr:FindFirstChild("Tx") then
+				tr.Name = "TrTag" tr.BackgroundColor3 = Color3.fromRGB(32, 36, 48) tr.BackgroundTransparency = 0.14 tr.ZIndex = 10 Instance.new("UICorner", tr).CornerRadius = UDim.new(1, 0)
+				local ts = Instance.new("UIStroke", tr) ts.Color = Color3.fromRGB(220, 225, 245) ts.Thickness = 1.3
+				local ic = Instance.new("TextLabel", tr) ic.Name = "Ic" ic.Size = UDim2.new(0, 14, 0, 14) ic.Position = UDim2.new(0, 5, 0.5, -7) ic.BackgroundTransparency = 1 ic.Font = Enum.Font.GothamBlack ic.TextScaled = true ic.TextColor3 = Color3.new(1, 1, 1) ic.ZIndex = 11 Instance.new("UIStroke", ic).Thickness = 1.4
+				local tx = Instance.new("TextLabel", tr) tx.Name = "Tx" tx.BackgroundTransparency = 1 tx.Font = Enum.Font.FredokaOne tx.TextScaled = true tx.TextColor3 = Color3.new(1, 1, 1) tx.ZIndex = 11
+			end
+			tr.Size = UDim2.new(1, -10, 0, 16) tr.Position = UDim2.new(0, 5, 1, -38)
+			local st = trVal or S tr.Tx.Text = st
+			if st == S then tr.Ic.Visible = false tr.Tx.Size = UDim2.new(1, -8, 1, -2) tr.Tx.Position = UDim2.new(0, 4, 0, 1)
+			else tr.Ic.Visible = true tr.Ic.Text = st == R and "▼" or "▲" tr.Tx.Size = UDim2.new(1, -22, 1, -2) tr.Tx.Position = UDim2.new(0, 18, 0, 1) end
 		end
-		local tr = c:FindFirstChild("TrTag") or Instance.new("Frame", c)
-		if not tr:FindFirstChild("Tx") then
-			tr.Name = "TrTag" tr.BackgroundColor3 = Color3.fromRGB(32, 36, 48) tr.BackgroundTransparency = 0.14 tr.ZIndex = 10 Instance.new("UICorner", tr).CornerRadius = UDim.new(1, 0)
-			local ts = Instance.new("UIStroke", tr) ts.Color = Color3.fromRGB(220, 225, 245) ts.Thickness = 1.3
-			local ic = Instance.new("TextLabel", tr) ic.Name = "Ic" ic.Size = UDim2.new(0, 14, 0, 14) ic.Position = UDim2.new(0, 5, 0.5, -7) ic.BackgroundTransparency = 1 ic.Font = Enum.Font.GothamBlack ic.TextScaled = true ic.TextColor3 = Color3.new(1, 1, 1) ic.ZIndex = 11 Instance.new("UIStroke", ic).Thickness = 1.4
-			local tx = Instance.new("TextLabel", tr) tx.Name = "Tx" tx.BackgroundTransparency = 1 tx.Font = Enum.Font.FredokaOne tx.TextScaled = true tx.TextColor3 = Color3.new(1, 1, 1) tx.ZIndex = 11
-		end
-		if isTab then tr.Size = UDim2.new(0.9, 0, 0.13, 0) tr.Position = UDim2.new(0.05, 0, 0.63, 0)
-		else tr.Size = UDim2.new(1, -10, 0, 16) tr.Position = UDim2.new(0, 5, 1, -38) end
-		local st = trVal or S tr.Tx.Text = st
-		if st == S then tr.Ic.Visible = false tr.Tx.Size = UDim2.new(1, -8, 1, -2) tr.Tx.Position = UDim2.new(0, 4, 0, 1)
-		else tr.Ic.Visible = true tr.Ic.Text = st == R and "▼" or "▲" tr.Tx.Size = UDim2.new(1, -22, 1, -2) tr.Tx.Position = UDim2.new(0, 18, 0, 1) end
 	end
 	reqBar()
 end
 
-local IGN = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}
-local function reScan(g) if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end end
+local IGN, scanQ = {MM2ValUI = 1, TradeWinSplash = 1, Chat = 1, BubbleChat = 1, Freecam = 1, TopBar = 1}, {}
+local function reScan(g)
+	if scanQ[g] then return end
+	scanQ[g] = true
+	task.defer(function()
+		scanQ[g] = nil
+		if _G.RunId == myRun then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then chkLbl(d, g) end end end
+	end)
+end
 local function bind(d, g)
 	if d:IsA("TextLabel") then addC(d:GetPropertyChangedSignal("Text"), function() chkLbl(d, g) end) addC(d:GetPropertyChangedSignal("Visible"), function() chkLbl(d, g) reqBar() end) chkLbl(d, g)
 	elseif d:IsA("GuiObject") then addC(d:GetPropertyChangedSignal("Visible"), function() if d.Visible then reScan(g) reqBar() end end)
