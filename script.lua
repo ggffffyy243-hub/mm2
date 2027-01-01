@@ -745,7 +745,7 @@ local chromaMM2 = {Color3.fromRGB(235, 35, 75), Color3.fromRGB(165, 45, 255), Co
 env.AddChromaGlow = function(frame, thick, onlySingle)
 	local s1 = Instance.new("UIStroke", frame) s1.Thickness = thick or 1.8 s1.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	local s2 if not onlySingle then s2 = Instance.new("UIStroke", frame) s2.Thickness = (thick or 1.8) + 3.5 s2.Transparency = 0.72 s2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border end
-	table.insert(glowObjs, {s1, s2})
+	table.insert(glowObjs, {s1 = s1, s2 = s2})
 end
 local hubConn
 hubConn = RS.RenderStepped:Connect(function()
@@ -759,8 +759,8 @@ hubConn = RS.RenderStepped:Connect(function()
 		local rbCol = Color3.fromHSV((tick() * 0.35) % 1, 0.85, 1)
 		for c, _ in pairs(cards) do if c and c.Parent then local l = c:FindFirstChild("ValTag") if l then l.TextColor3 = rbCol end end end
 	end
-	for i = #glowObjs, 1, -1 do local g = glowObjs[i] if g[1].Parent then g[1].Color = col if g[2] then g[2].Color = col end else table.remove(glowObjs, i) end end
-	for i = #activeSw, 1, -1 do local sw = activeSw[i] if sw[1].Parent then if sw[2]() then sw[1].BackgroundColor3 = col end else table.remove(activeSw, i) end end
+	for i = #glowObjs, 1, -1 do local g = glowObjs[i] if g.s1.Parent then g.s1.Color = col if g.s2 then g.s2.Color = col end else table.remove(glowObjs, i) end end
+	for i = #activeSw, 1, -1 do local sw = activeSw[i] if sw.btn.Parent then if sw.fn() then sw.btn.BackgroundColor3 = col end else table.remove(activeSw, i) end end
 	for i = #chromaBg, 1, -1 do if chromaBg[i].Parent then chromaBg[i].BackgroundColor3 = col else table.remove(chromaBg, i) end end
 end)
 
@@ -773,7 +773,10 @@ local ic = Instance.new("Frame", dragZone) ic.AnchorPoint = Vector2.new(0.5, 0.5
 local cWhite = Color3.fromRGB(225, 225, 240)
 local barH = Instance.new("Frame", ic) barH.AnchorPoint = Vector2.new(0.5, 0.5) barH.Size = UDim2.new(0, 12, 0, 2) barH.Position = UDim2.new(0.5, 0, 0.5, 0) barH.BackgroundColor3 = cWhite barH.BorderSizePixel = 0 barH.ZIndex = 7
 local barV = Instance.new("Frame", ic) barV.AnchorPoint = Vector2.new(0.5, 0.5) barV.Size = UDim2.new(0, 2, 0, 12) barV.Position = UDim2.new(0.5, 0, 0.5, 0) barV.BackgroundColor3 = cWhite barV.BorderSizePixel = 0 barV.ZIndex = 7
-for _, p in ipairs({{0,-6,4,2},{0,-5,2,2},{0,6,4,2},{0,5,2,2},{-6,0,2,4},{-5,0,2,2},{6,0,2,4},{5,0,2,2}}) do local tip = Instance.new("Frame", ic) tip.AnchorPoint = Vector2.new(0.5, 0.5) tip.Position = UDim2.new(0.5, p[1], 0.5, p[2]) tip.Size = UDim2.new(0, p[3], 0, p[4]) tip.BackgroundColor3 = cWhite tip.BorderSizePixel = 0 tip.ZIndex = 8 end
+for _, p in ipairs({{0,-6,4,2},{0,-5,2,2},{0,6,4,2},{0,5,2,2},{-6,0,2,4},{-5,0,2,2},{6,0,2,4},{5,0,2,2}}) do
+	local px, py, sx, sy = unpack(p)
+	local tip = Instance.new("Frame", ic) tip.AnchorPoint = Vector2.new(0.5, 0.5) tip.Position = UDim2.new(0.5, px, 0.5, py) tip.Size = UDim2.new(0, sx, 0, sy) tip.BackgroundColor3 = cWhite tip.BorderSizePixel = 0 tip.ZIndex = 8
+end
 local pOpen = Instance.new("TextButton", pill) pOpen.Size = UDim2.new(1, -38, 1, 0) pOpen.Position = UDim2.new(0, 36, 0, 0) pOpen.BackgroundTransparency = 1 pOpen.Text = "MM2 Hub" pOpen.TextColor3 = Color3.new(1, 1, 1) pOpen.Font = Enum.Font.GothamBold pOpen.TextSize = 12 pOpen.ZIndex = 6
 local dragging, dragStart, startPos
 dragZone.InputBegan:Connect(function(i) if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then dragging, dragStart, startPos = true, i.Position, pill.Position end end)
