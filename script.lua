@@ -371,7 +371,7 @@ local function setHubOpen(state)
 	else TS:Create(dim, TweenInfo.new(0.18), {BackgroundTransparency = 1}):Play() task.delay(0.18, function() if not win.Visible then dim.Visible = false end end) end
 end
 startBtn.MouseButton1Click:Connect(function() if startCard and startCard.Parent then startCard:Destroy() end setHubOpen(true) end)
-pOpen.MouseButton1Click:Connect(function() setHubOpen(true) end) env.GitHubUrl = "" -- ВСТАВЬ СЮДА СВОЮ RAW-ССЫЛКУ С GITHUB (если хочешь автозапуск прямо с GitHub)
+pOpen.MouseButton1Click:Connect(function() setHubOpen(true) end) env.GitHubUrl = "" -- ВСТАВЬ СЮДА СВОЮ RAW-ССЫЛКУ С GITHUB (для автозапуска при перезаходе)
 
 local side = Instance.new("Frame", win) side.Size = UDim2.new(0, 132, 1, 0) side.BackgroundColor3 = Color3.fromRGB(8, 8, 11) side.BackgroundTransparency = 0.34 side.BorderSizePixel = 0 side.ZIndex = 4
 local logo = Instance.new("TextLabel", side) logo.Size = UDim2.new(1, -16, 0, 22) logo.Position = UDim2.new(0, 12, 0, 12) logo.BackgroundTransparency = 1 logo.Text = "MM2 Hub" logo.TextColor3 = Color3.new(1, 1, 1) logo.Font = Enum.Font.GothamBlack logo.TextSize = 15 logo.TextXAlignment = Enum.TextXAlignment.Left logo.ZIndex = 5
@@ -470,7 +470,40 @@ env.ArmAuto = function()
 	end
 end
 LP.OnTeleport:Connect(function() env.ArmAuto() end)
-env.ArmAuto()["Blood"]={8,1,2,S},["Ghost"]={8,1,2,S},["America"]={7,1,2,S},["Boneblade"]={7,1,2,S},
+env.ArmAuto()local R, I, S = "RECEDING", "RISING", "STABLE"
+_G.V = {
+	["Nik's Scythe"]={"Priceless",10,10,S},["Gingerscope"]={16500,5,4,R},["Traveler's Axe"]={6700,5,5,R},["Traveler's Gun"]={4300,5,5,R},
+	["Evergun"]={3400,5,4,S},["Evergreen"]={2800,5,4,S},["Constellation"]={2500,5,4,S},["Celestial"]={1925,5,4,S},
+	["Turkey"]={1950,5,4,S},["Alienbeam"]={1875,5,4,S},["Raygun"]={1850,5,3,S},["Vampire's Gun"]={1625,5,4,S},
+	["Darkshot"]={1450,5,4,S},["Darksword"]={1425,5,4,S},["Vampire's Axe"]={1200,5,4,S},["Blossom"]={1160,5,4,S},
+	["Sakura"]={1150,5,4,S},["Snowcannon"]={900,5,3,S},["Bauble"]={875,5,4,S},["Sunrise"]={800,5,4,S},
+	["Sunset"]={650,5,3,S},["Emberbow"]={525,5,3,R},["Emberscythe"]={525,5,3,R},["Soul"]={480,5,3,S},
+	["Spirit"]={470,5,3,S},["Rainbow Gun"]={405,4,3,S},["Flora"]={400,4,3,S},["Rainbow"]={400,4,3,S},
+	["Xenoknife"]={400,4,3,S},["Xenoshot"]={400,4,3,S},["Bloom"]={395,4,3,S},["Heartwand"]={340,4,3,S},
+	["Heart Wand"]={340,4,3,S},["Harvester"]={340,3,2,S},["Blizzard"]={250,3,3,S},["Snowstorm"]={250,3,3,S},
+	["Icepiercer"]={250,3,2,S},["Flowerwood Gun"]={240,3,3,S},["Flowerwood"]={235,3,3,S},["Ocean"]={235,3,3,S},
+	["Waves"]={230,3,3,S},["Corrupt"]={230,3,4,S},["Snow Dagger"]={200,3,3,S},["Treat"]={200,3,3,S},
+	["Sweet"]={195,3,3,S},["Bat"]={165,3,2,S},["Borealis"]={130,2,3,S},["Candy"]={130,2,2,S},
+	["Candies"]={130,2,2,S},["Embercycle"]={125,2,3,R},["Australis"]={125,2,3,S},["Icecream"]={125,2,3,S},
+	["Watergun"]={125,2,3,S},["Immortal"]={120,2,3,R},["Mortal"]={120,2,3,R},["Pearlshine"]={80,1,3,S},
+	["Pearl"]={75,1,3,S},["Beachy"]={65,1,2,S},["Heartblade"]={65,1,2,S},["Ornament"]={65,1,2,S},
+	["Sands"]={65,1,2,S},["Icebreaker"]={65,1,2,S},["Batwing"]={40,1,2,S},["Red Luger"]={35,1,2,S},
+	["Elderwood Scythe"]={35,1,2,S},["Swirly Axe"]={35,1,2,S},["Darkbringer"]={32,1,2,S},["Elderwood Revolver"]={32,1,2,S},
+	["Iceblaster"]={32,1,2,S},["Lightbringer"]={32,1,2,S},["Phantom"]={32,1,2,S},["Spectre"]={32,1,2,S},
+	["Candleflame"]={30,1,2,S},["Elderwood Blade"]={30,1,2,S},["Makeshift"]={30,1,2,S},["Sugar"]={30,1,2,S},
+	["Hallowscythe"]={30,1,2,S},["Green Luger"]={23,1,2,S},["Amerilaser"]={22,1,2,S},["Laser"]={22,1,2,S},
+	["Hallowgun"]={20,1,2,S},["Luger"]={20,1,2,S},["Nightblade"]={20,1,2,S},["Shark"]={20,1,2,S},
+	["Icebeam"]={18,1,2,S},["Plasmabeam"]={18,1,2,S},["Swirly Gun"]={18,1,2,S},["BattleAxe II"]={17,1,2,S},
+	["Blaster"]={17,1,2,S},["Ginger Luger"]={17,1,2,S},["Pixel"]={17,1,2,S},["Logchopper"]={17,1,2,S},
+	["Gemstone"]={15,1,2,S},["Iceflake"]={15,1,2,S},["Old Glory"]={15,1,2,S},["Plasmablade"]={15,1,2,S},
+	["Slasher"]={15,1,2,S},["Vampire's Edge"]={15,1,2,S},["Deathshard"]={13,1,2,S},["Eternalcane"]={13,1,2,S},
+	["Gingerblade"]={13,1,2,S},["Jinglegun"]={13,1,2,S},["Lugercane"]={13,1,2,S},["Minty"]={13,1,2,S},
+	["Nebula"]={13,1,2,S},["Virtual"]={13,1,2,S},["Icewing"]={13,1,2,S},["BattleAxe"]={12,1,2,S},
+	["Cookiecane"]={12,1,2,S},["Gingermint"]={12,1,2,S},["Swirly Blade"]={12,1,2,S},["Chill"]={10,1,2,S},
+	["Clockwork"]={10,1,2,S},["Fang"]={10,1,2,S},["Frostsaber"]={10,1,2,S},["Heat"]={10,1,2,S},
+	["Spider"]={10,1,2,S},["Tides"]={10,1,2,S},["Bioblade"]={8,1,2,S},["Eternal III"]={8,1,2,S},
+	["Eternal IV"]={8,1,2,S},["Hallow's Blade"]={8,1,2,S},["Hallow's Edge"]={8,1,2,S},["Saw"]={8,1,2,S},
+	["Blood"]={8,1,2,S},["Ghost"]={8,1,2,S},["America"]={7,1,2,S},["Boneblade"]={7,1,2,S},
 	["Eternal"]={7,1,2,S},["Eternal II"]={7,1,2,S},["Frostbite"]={7,1,2,S},["Ghostblade"]={7,1,2,S},
 	["Ice Dragon"]={7,1,2,S},["Ice Shard"]={7,1,2,S},["Prismatic"]={7,1,2,S},["Pumpking"]={7,1,2,S},
 	["Handsaw"]={7,1,2,S},["Xmas"]={7,1,2,S},["Prince"]={6,1,2,S},["Shadow"]={6,1,2,S},
