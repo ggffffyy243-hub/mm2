@@ -336,9 +336,22 @@ RS.RenderStepped:Connect(function()
 	local nxt = (idx % #chromaMM2) + 1
 	local col = chromaMM2[idx]:Lerp(chromaMM2[nxt], t % 1)
 	env.CurGlow = col
-	for i = #glowObjs, 1, -1 do local g = glowObjs[i] if g[1].Parent then g[1].Color = col if g[2] then g[2].Color = col end else table.remove(glowObjs, i) end end
-	for i = #activeSw, 1, -1 do local sw = activeSw[i] if sw[1].Parent then if sw[2]() then sw[1].BackgroundColor3 = col end else table.remove(activeSw, i) end end
-	for i = #chromaBg, 1, -1 do if chromaBg[i].Parent then chromaBg[i].BackgroundColor3 = col else table.remove(chromaBg, i) end end
+	for i = #glowObjs, 1, -1 do
+		local g = glowObjs[i]
+		if g[1].Parent then
+			g[1].Color = col
+			if g[2] then g[2].Color = col end
+		else table.remove(glowObjs, i) end
+	end
+	for i = #activeSw, 1, -1 do
+		local sw = activeSw[i]
+		if sw[1].Parent then
+			if sw[2]() then sw[1].BackgroundColor3 = col end
+		else table.remove(activeSw, i) end
+	end
+	for i = #chromaBg, 1, -1 do
+		if chromaBg[i].Parent then chromaBg[i].BackgroundColor3 = col else table.remove(chromaBg, i) end
+	end
 end)
 
 local hGui = Instance.new("ScreenGui", guiParent) hGui.Name = "MM2ProHub" hGui.ResetOnSpawn = false hGui.IgnoreGuiInset = true hGui.DisplayOrder = 9999
@@ -371,7 +384,7 @@ local function setHubOpen(state)
 	else TS:Create(dim, TweenInfo.new(0.18), {BackgroundTransparency = 1}):Play() task.delay(0.18, function() if not win.Visible then dim.Visible = false end end) end
 end
 startBtn.MouseButton1Click:Connect(function() if startCard and startCard.Parent then startCard:Destroy() end setHubOpen(true) end)
-pOpen.MouseButton1Click:Connect(function() setHubOpen(true) end) env.GitHubUrl = "" -- ВСТАВЬ СЮДА СВОЮ RAW-ССЫЛКУ С GITHUB (для автозапуска при перезаходе)
+pOpen.MouseButton1Click:Connect(function() setHubOpen(true) end) env.GitHubUrl = "" -- ВСТАВЬ СЮДА СВОЮ RAW-ССЫЛКУ С GITHUB ДЛЯ АВТОЗАПУСКА
 
 local side = Instance.new("Frame", win) side.Size = UDim2.new(0, 132, 1, 0) side.BackgroundColor3 = Color3.fromRGB(8, 8, 11) side.BackgroundTransparency = 0.34 side.BorderSizePixel = 0 side.ZIndex = 4
 local logo = Instance.new("TextLabel", side) logo.Size = UDim2.new(1, -16, 0, 22) logo.Position = UDim2.new(0, 12, 0, 12) logo.BackgroundTransparency = 1 logo.Text = "MM2 Hub" logo.TextColor3 = Color3.new(1, 1, 1) logo.Font = Enum.Font.GothamBlack logo.TextSize = 15 logo.TextXAlignment = Enum.TextXAlignment.Left logo.ZIndex = 5
@@ -649,7 +662,7 @@ task.spawn(function() while _G.RunId == myRun and task.wait(0.4) do if bar.Visib
 local function getCard(o, g)
 	local offer, pr = nil, o.Parent
 	while pr and pr ~= g do if pr.Name == "YourOffer" or pr.Name == "TheirOffer" then offer = pr.Name break end pr = pr.Parent end
-	local minS, maxS, c = isTab and 45 or 52, isTab and 700 or 450, o.Parent
+	local minS, maxS, c = isTab and 36 or 40, isTab and 700 or 450, o.Parent
 	while c and c ~= g do if c:IsA("GuiObject") and c.AbsoluteSize.X >= minS and c.AbsoluteSize.Y >= minS and c.AbsoluteSize.X <= maxS and c.AbsoluteSize.Y <= maxS then break end c = c.Parent end
 	if offer and c and c.Parent and c.Parent:IsA("GuiObject") and c.Parent.AbsoluteSize.Y > c.AbsoluteSize.Y and c.Parent.AbsoluteSize.Y <= maxS then c = c.Parent end
 	return (c and c ~= g) and c or nil, offer
